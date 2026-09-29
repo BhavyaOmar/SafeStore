@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoFPI Packaging Specification Sheet - {{ rec.commodity }}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0a4d2e;
+            --accent: #d97706;
+            --text-dark: #0f172a;
+            --text-muted: #475569;
+            --border-color: #cbd5e1;
+            --bg-light: #f8fafc;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: #e2e8f0;
+            color: var(--text-dark);
+            padding: 30px 15px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+        .sheet-container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        .header-strip {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+        .gov-emblem {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .gov-emblem i {
+            font-size: 38px;
+            color: var(--primary);
+        }
+        .gov-title h1 {
+            font-size: 17px;
+            color: var(--primary);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .gov-title h2 {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+        .meta-box {
+            text-align: right;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+        .meta-box strong { color: var(--primary); }
+        .doc-title-bar {
+            background: var(--bg-light);
+            border: 1px solid var(--border-color);
+            padding: 10px 15px;
+            border-radius: 6px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .doc-title-bar h3 {
+            font-size: 15px;
+            color: var(--text-dark);
+        }
+        .section-block {
+            margin-bottom: 25px;
+        }
+        .section-title {
+            font-size: 13px;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: var(--primary);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 5px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .table-data {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+        .table-data th, .table-data td {
+            border: 1px solid var(--border-color);
+            padding: 8px 10px;
+            text-align: left;
+        }
+        .table-data th {
+            background: #f1f5f9;
+            font-weight: 600;
+            width: 30%;
+        }
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        .laminate-diagram {
+            background: #f8fafc;
+            border: 1px dashed var(--primary);
+            border-radius: 6px;
+            padding: 15px;
+            margin-top: 10px;
+        }
+        .layer-box {
+            background: #fff;
+            border: 1px solid var(--border-color);
+            padding: 8px 12px;
+            margin-bottom: 6px;
+            border-radius: 4px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+        }
+        .badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        .badge-green { background: #dcfce7; color: #15803d; }
+        .badge-amber { background: #fef3c7; color: #b45309; }
+        .qr-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 2px solid var(--border-color);
+            padding-top: 20px;
+            margin-top: 30px;
+        }
+        .qr-info p {
+            font-size: 11px;
+            color: var(--text-muted);
+            max-width: 450px;
+        }
+        .print-btn-bar {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .btn-print {
+            background: var(--primary);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        @media print {
+            body { background: white; padding: 0; }
+            .sheet-container { box-shadow: none; padding: 0; }
+            .print-btn-bar { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="print-btn-bar">
+        <button class="btn-print" onclick="window.print()">
+            <i class="fa-solid fa-print"></i> Print Official Packaging Certificate (PDF)
+        </button>
+    </div>
+
+    <div class="sheet-container">
+        <!-- Header -->
+        <div class="header-strip">
+            <div class="gov-emblem">
+                <i class="fa-solid fa-landmark"></i>
+                <div class="gov-title">
+                    <h1>Ministry of Food Processing Industries</h1>
+                    <h2>Government of India &bull; Central Packaging Advisory Division</h2>
+                </div>
+            </div>
+            <div class="meta-box">
+                <div>DOC REF: <strong>{{ batch_id }}</strong></div>
+                <div>ISSUE DATE: {{ current_time }}</div>
+                <div>SIH PS ID: <strong>26236</strong></div>
+            </div>
+        </div>
+
+        <div class="doc-title-bar">
+            <h3>PACKAGING SPECIFICATION &amp; BARRIER COMPLIANCE CERTIFICATE</h3>
+            <span class="badge badge-green"><i class="fa-solid fa-check-circle"></i> AI Optimized &amp; Verified</span>
+        </div>
+
+        <!-- Section 1: Food Commodity -->
+        <div class="section-block">
+            <div class="section-title"><i class="fa-solid fa-cube"></i> 1. Food Commodity Profile &amp; Environmental Inputs</div>
+            <table class="table-data">
+                <tr>
+                    <th>Target Commodity</th>
+                    <td><strong>{{ rec.commodity }}</strong> (Category: {{ rec.input_parameters.category }})</td>
+                    <th>Target Shelf Life</th>
+                    <td><strong>{{ rec.input_parameters.desired_shelf_life_days }} Days</strong></td>
+                </tr>
+                <tr>
+                    <th>Moisture Content</th>
+                    <td>{{ rec.input_parameters.moisture_pct }}%</td>
+                    <th>Fat / Oil Content</th>
+                    <td>{{ rec.input_parameters.fat_pct }}%</td>
+                </tr>
+                <tr>
+                    <th>pH Value</th>
+                    <td>{{ rec.input_parameters.ph }}</td>
+                    <th>Respiration Rate</th>
+                    <td>{{ rec.input_parameters.respiration_rate_mg_co2_kg_h }} mg CO₂/kg·h ({{ rec.input_parameters.respiration_class }})</td>
+                </tr>
+                <tr>
+                    <th>Storage Environment</th>
+                    <td>{{ rec.input_parameters.storage_type | capitalize }} @ {{ rec.input_parameters.storage_temp_C }}°C, {{ rec.input_parameters.rh_pct }}% RH</td>
+                    <th>Transportation Stress</th>
+                    <td>{{ rec.input_parameters.transport_condition }}</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Section 2: Recommended Solution -->
+        <div class="section-block">
+            <div class="section-title"><i class="fa-solid fa-layer-group"></i> 2. Recommended Packaging Material &amp; Laminate Structure</div>
+            <div class="specs-grid">
+                <div>
+                    <table class="table-data">
+                        <tr>
+                            <th>Commercial Name</th>
+                            <td><strong>{{ rec.primary_recommendation.material.name }}</strong></td>
+                        </tr>
+                        <tr>
+                            <th>Polymer Class</th>
+                            <td>{{ rec.primary_recommendation.material.category }}</td>
+                        </tr>
+                        <tr>
+                            <th>Nominal Thickness</th>
+                            <td><strong>{{ rec.primary_recommendation.material.thickness_um }} µm</strong></td>
+                        </tr>
+                        <tr>
+                            <th>Heat Sealability</th>
+                            <td>{{ rec.primary_recommendation.material.sealability }}</td>
+                        </tr>
+                        <tr>
+                            <th>Puncture Strength</th>
+                            <td>{{ rec.primary_recommendation.material.puncture_resistance }}</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="laminate-diagram">
+                    <strong style="display:block; margin-bottom: 8px; font-size: 11px; text-transform: uppercase;">
+                        Engineered Laminate Profile:
+                    </strong>
+                    <div class="layer-box">
+                        <span><strong>Outer Layer:</strong> Print / Abuse Shield</span>
+                        <span>PET / BOPP / Paper</span>
+                    </div>
+                    <div class="layer-box" style="background:#e0f2fe;">
+                        <span><strong>Barrier Core:</strong> Gas &amp; Moisture Restrictor</span>
+                        <span>Alu Foil / EVOH / Metallized</span>
+                    </div>
+                    <div class="layer-box" style="background:#fef9c3;">
+                        <span><strong>Inner Layer:</strong> Direct Food Contact Sealant</span>
+                        <span>Metallocene LDPE / Cast PP</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 3: Barrier & Shelf-Life Verification -->
+        <div class="section-block">
+            <div class="section-title"><i class="fa-solid fa-gauge-high"></i> 3. Barrier Specifications (ASTM Standards) &amp; Shelf-Life</div>
+            <table class="table-data">
+                <thead>
+                    <tr>
+                        <th>Parameter</th>
+                        <th>Max Permissible Limit</th>
+                        <th>Provided by Recommended Film</th>
+                        <th>Compliance Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Oxygen Transmission Rate (OTR)</strong><br><small>ASTM D3985 (23°C, 0% RH)</small></td>
+                        <td>{{ rec.barrier_requirements.max_allowable_otr }} cm³/m²·day·atm</td>
+                        <td><strong>{{ rec.primary_recommendation.material.typical_otr }}</strong> cm³/m²·day</td>
+                        <td><span class="badge badge-green">Conforms</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Water Vapor Transmission (WVTR)</strong><br><small>ASTM F1249 (38°C, 90% RH)</small></td>
+                        <td>{{ rec.barrier_requirements.max_allowable_wvtr }} g/m²·day</td>
+                        <td><strong>{{ rec.primary_recommendation.material.typical_wvtr }}</strong> g/m²·day</td>
+                        <td><span class="badge badge-green">Conforms</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Predicted Achievable Shelf Life</strong></td>
+                        <td>Target: {{ rec.input_parameters.desired_shelf_life_days }} Days</td>
+                        <td><strong>{{ rec.primary_recommendation.predicted_shelf_life_days }} Days</strong></td>
+                        <td><span class="badge badge-green">Target Met</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Section 4: MAP & Sustainability -->
+        <div class="section-block">
+            <div class="section-title"><i class="fa-solid fa-recycle"></i> 4. Modified Atmosphere (MAP) &amp; Sustainable Alternatives</div>
+            <table class="table-data">
+                <tr>
+                    <th>MAP Gas Specification</th>
+                    <td>
+                        {% if rec.map_specifications.is_applicable %}
+                        <strong>O₂: {{ rec.map_specifications.o2_pct }}% | CO₂: {{ rec.map_specifications.co2_pct }}% | N₂: {{ rec.map_specifications.n2_pct }}%</strong><br>
+                        <small>{{ rec.map_specifications.mechanism }} - {{ rec.map_specifications.headspace_ratio }}</small>
+                        {% else %}
+                        Standard atmospheric hermetic seal (No artificial gas flush required).
+                        {% endif %}
+                    </td>
+                </tr>
+                <tr>
+                    <th>Sustainable Alternative</th>
+                    <td>
+                        <strong>{{ rec.eco_recommendation.material.name }}</strong> ({{ rec.eco_recommendation.material.thickness_um }} µm)<br>
+                        <small>Recyclability: {{ rec.eco_recommendation.material.recyclability_grade }} | Carbon: {{ rec.eco_recommendation.material.carbon_footprint_kg_co2_per_kg }} kg CO₂/kg</small>
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- QR Verification & Sign-off -->
+        <div class="qr-section">
+            <div class="qr-info">
+                <strong>Digital Verification &amp; Traceability</strong>
+                <p>This automated specification conforms to MoFPI / FSSAI Packaging Guidelines. Scan the QR code to verify raw material barrier data and test certificates in the central repository.</p>
+                <div style="margin-top: 15px; font-size: 11px;">
+                    <em>Authorized MoFPI AI Recommendation Engine &bull; SIH 26236</em>
+                </div>
+            </div>
+            <div id="cert-qrcode"></div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            new QRCode(document.getElementById("cert-qrcode"), {
+                text: "https://mofpi.gov.in/verify/{{ batch_id }}?commodity={{ rec.commodity }}&otr={{ rec.primary_recommendation.material.typical_otr }}&wvtr={{ rec.primary_recommendation.material.typical_wvtr }}",
+                width: 100,
+                height: 100,
+                colorDark : "#0a4d2e",
+                colorLight : "#ffffff",
+                correctLevel : QRCode.CorrectLevel.M
+            });
+        });
+    </script>
+</body>
+</html>

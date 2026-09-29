@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}AI Food Packaging Recommender | MoFPI{% endblock %}</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Top MoFPI & SIH Notification Strip -->
+    <div class="gov-strip">
+        <div class="container strip-content">
+            <div class="gov-title">
+                <span class="flag-icon">🇮🇳</span>
+                <strong>Ministry of Food Processing Industries (MoFPI)</strong> &bull; Government of India
+            </div>
+            <div class="sih-badge">
+                <i class="fa-solid fa-microchip"></i> Smart India Hackathon &bull; <strong>Problem Statement ID: 26236</strong>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Navigation Header -->
+    <header class="main-header">
+        <div class="container nav-wrapper">
+            <a href="{{ url_for('index') }}" class="brand-logo">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-box-open"></i>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-name">SmartPack<span class="brand-accent">AI</span></span>
+                    <span class="brand-sub">Intelligent Food Packaging Recommendation System</span>
+                </div>
+            </a>
+            <nav class="nav-links">
+                <a href="{{ url_for('index') }}" class="nav-link {% if request.endpoint == 'index' %}active{% endif %}">
+                    <i class="fa-solid fa-sliders"></i> Recommender
+                </a>
+                <a href="{{ url_for('materials') }}" class="nav-link {% if request.endpoint == 'materials' %}active{% endif %}">
+                    <i class="fa-solid fa-database"></i> Materials & Laminates
+                </a>
+                <a href="{{ url_for('audit') }}" class="nav-link {% if request.endpoint == 'audit' %}active{% endif %}">
+                    <i class="fa-solid fa-chart-line"></i> Data Audit & ML
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Dynamic Content -->
+    <main class="page-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container footer-content">
+            <div class="footer-col">
+                <div class="footer-brand">
+                    <i class="fa-solid fa-shield-halved"></i> SmartPack-AI Decision Support
+                </div>
+                <p class="footer-desc">
+                    AI-powered engineering system optimizing barrier properties (OTR, WVTR), modified atmosphere packaging (MAP),
+                    and sustainable laminate alternatives for Indian farmers, startups, and food processors.
+                </p>
+            </div>
+            <div class="footer-col">
+                <h4>System Standards</h4>
+                <ul>
+                    <li><i class="fa-solid fa-circle-check"></i> ASTM D3985 (OTR Testing)</li>
+                    <li><i class="fa-solid fa-circle-check"></i> ASTM F1249 (WVTR Testing)</li>
+                    <li><i class="fa-solid fa-circle-check"></i> FSSAI Packaging Norms 2018</li>
+                    <li><i class="fa-solid fa-circle-check"></i> ISO 14040 Lifecycle Sustainability</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>MoFPI Initiative</h4>
+                <p class="small-text">Developed under the Agriculture, FoodTech & Rural Development theme to reduce harvest & transit food losses.</p>
+                <div class="gov-tag">MoFPI Decision Support Tool v1.0</div>
+            </div>
+        </div>
+        <div class="sub-footer">
+            <div class="container">
+                <p>&copy; 2026 Ministry of Food Processing Industries (MoFPI). All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

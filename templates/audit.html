@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}Research &amp; Data Quality Audit | SmartPack-AI{% endblock %}
+
+{% block content %}
+<div class="container app-container">
+    <div class="page-title-banner">
+        <div>
+            <h1><i class="fa-solid fa-chart-line"></i> Data Quality Audit &amp; Machine Learning Engine</h1>
+            <p>Verification of scientific datasets, TRANSMAT literature extraction, ASTM condition splits, and model validation.</p>
+        </div>
+        <div class="badge-count">
+            <strong>GroupKFold</strong> Validated
+        </div>
+    </div>
+
+    <!-- Methodology Summary Cards -->
+    <div class="stats-row">
+        <div class="stat-card">
+            <div class="stat-num">296</div>
+            <div class="stat-label">Raw Literature Records (TRANSMAT)</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-num">171</div>
+            <div class="stat-label">Distinct Formulations Standardized</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-num">49</div>
+            <div class="stat-label">Strict Paired OTR-WVTR Formulations</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-num">ASTM</div>
+            <div class="stat-label">Standardized @ 23°C / 50% RH</div>
+        </div>
+    </div>
+
+    <!-- Data Quality Table -->
+    <div class="panel">
+        <div class="panel-header">
+            <h2><i class="fa-solid fa-clipboard-check"></i> Clean Data Audit Report</h2>
+            <span class="panel-subtitle">Audited resolutions documented in data_quality_report.csv</span>
+        </div>
+        <div class="table-responsive">
+            <table class="table-materials">
+                <thead>
+                    <tr>
+                        <th>Audit Finding</th>
+                        <th>Verified Metric</th>
+                        <th>Methodological Resolution</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in report %}
+                    <tr>
+                        <td><strong>{{ row['Audit Finding'] }}</strong></td>
+                        <td><span class="score-badge">{{ row['Verified Metric'] }}</span></td>
+                        <td>{{ row['Methodological Resolution'] }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Research Citations -->
+    <div class="panel" style="margin-top: 25px;">
+        <div class="panel-header">
+            <h2><i class="fa-solid fa-book-bookmark"></i> Scientific Foundation &amp; Standards</h2>
+        </div>
+        <div class="audit-notes">
+            <p><strong>TRANSMAT Open Dataset:</strong> Extracted gas and water permeability values across bio-based and synthetic polymers from peer-reviewed literature (Elsevier, Groen Kennisnet, Trinh et al. 2023).</p>
+            <p><strong>ASTM Standards Enforced:</strong> ASTM D3985 for Oxygen Gas Transmission Rate using coulometric sensor; ASTM F1249 for Water Vapor Transmission Rate using modulated infrared sensor.</p>
+            <p><strong>ML Pipeline:</strong> Random Forest Regressors with GroupKFold splitting by Document DOI to prevent data leakage across identical research papers.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}Materials &amp; Laminates Database | SmartPack-AI{% endblock %}
+
+{% block content %}
+<div class="container app-container">
+    <div class="page-title-banner">
+        <div>
+            <h1><i class="fa-solid fa-boxes-stacked"></i> Packaging Materials &amp; Laminate Database</h1>
+            <p>Comprehensive scientific repository of flexible films, barrier laminates, breathable membranes, and bio-based polymers.</p>
+        </div>
+        <div class="badge-count">
+            <strong>{{ total_materials }}</strong> Engineered Solutions
+        </div>
+    </div>
+
+    <div class="materials-grid">
+        {% for mat in materials %}
+        <div class="material-card">
+            <div class="mat-card-header">
+                <span class="mat-category-pill">{{ mat.category }}</span>
+                <span class="badge-recycling {% if 'Compostable' in mat.recyclability_grade or 'A+' in mat.recyclability_grade %}eco{% endif %}">
+                    {{ mat.recyclability_grade }}
+                </span>
+            </div>
+            <h3>{{ mat.name }}</h3>
+            <p class="mat-structure"><strong>Structure:</strong> {{ mat.structure }}</p>
+            
+            <div class="mat-specs-table">
+                <div class="row">
+                    <span>Thickness:</span>
+                    <strong>{{ mat.thickness_um }} µm</strong>
+                </div>
+                <div class="row">
+                    <span>OTR (ASTM D3985):</span>
+                    <strong>{{ mat.typical_otr }} cm³/m²·d</strong>
+                </div>
+                <div class="row">
+                    <span>WVTR (ASTM F1249):</span>
+                    <strong>{{ mat.typical_wvtr }} g/m²·d</strong>
+                </div>
+                <div class="row">
+                    <span>CO₂/O₂ Ratio (&beta;):</span>
+                    <strong>{{ mat.permeability_co2_o2_ratio }}</strong>
+                </div>
+                <div class="row">
+                    <span>Carbon Footprint:</span>
+                    <strong>{{ mat.carbon_footprint_kg_co2_per_kg }} kg CO₂/kg</strong>
+                </div>
+                <div class="row">
+                    <span>Cost Tier:</span>
+                    <strong>{{ mat.cost_tier }}</strong>
+                </div>
+            </div>
+
+            <div class="mat-best-for">
+                <strong>Recommended Commodities:</strong>
+                <div class="tag-cloud">
+                    {% for tag in mat.best_for %}
+                    <span class="tag">{{ tag }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
