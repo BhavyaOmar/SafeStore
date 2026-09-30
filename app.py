@@ -6,8 +6,7 @@ Problem Statement ID: 26236 (Ministry of Food Processing Industries - MoFPI)
 import json
 from datetime import datetime
 from pathlib import Path
-from flask import Flask, render_template, request, jsonify, url_for
-import pandas as pd
+from flask import Flask, render_template, request, jsonify, url_for, redirect
 
 from ml.food_commodities import COMMODITIES_DB, CATEGORIES
 from ml.materials_catalog import PACKAGING_SOLUTIONS
@@ -54,6 +53,9 @@ def index():
         default_commodity=default_commodity,
         default_profile=default_profile,
         initial_recommendation=default_rec,
+        materials=PACKAGING_SOLUTIONS,
+        total_materials=len(PACKAGING_SOLUTIONS),
+        report=DATA_REPORT,
     )
 
 
@@ -94,11 +96,7 @@ def api_recommend():
 
 @app.route("/materials")
 def materials():
-    return render_template(
-        "materials.html",
-        materials=PACKAGING_SOLUTIONS,
-        total_materials=len(PACKAGING_SOLUTIONS),
-    )
+    return redirect(url_for("index") + "#materials")
 
 
 @app.route("/spec-sheet")
@@ -134,10 +132,7 @@ def spec_sheet():
 
 @app.route("/audit")
 def audit():
-    return render_template(
-        "audit.html",
-        report=DATA_REPORT,
-    )
+    return redirect(url_for("index") + "#sources")
 
 
 if __name__ == "__main__":

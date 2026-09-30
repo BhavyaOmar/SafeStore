@@ -3,94 +3,167 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}AI Food Packaging Recommender | MoFPI{% endblock %}</title>
+    <title>{% block title %}SafeStoreAI | Intelligent Food Packaging Recommendation System{% endblock %}</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <!-- Main Stylesheet -->
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block extra_css %}{% endblock %}
 </head>
-<body>
-    <!-- Top MoFPI & SIH Notification Strip -->
-    <div class="gov-strip">
-        <div class="container strip-content">
-            <div class="gov-title">
-                <span class="flag-icon">🇮🇳</span>
-                <strong>Ministry of Food Processing Industries (MoFPI)</strong> &bull; Government of India
+<body class="dashboard-body">
+    <!-- App Shell Container -->
+    <div class="app-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="app-sidebar" id="app-sidebar">
+            <div class="sidebar-header">
+                <a href="{{ url_for('index') }}" class="brand-link">
+                    <div class="brand-symbol">
+                        <i class="fa-solid fa-box-archive"></i>
+                    </div>
+                    <div class="brand-titles">
+                        <div class="brand-title">SafeStore<span class="accent-text">AI</span></div>
+                        <div class="brand-subtitle">Packaging Intelligence</div>
+                    </div>
+                </a>
             </div>
-            <div class="sih-badge">
-                <i class="fa-solid fa-microchip"></i> Smart India Hackathon &bull; <strong>Problem Statement ID: 26236</strong>
+
+            <div class="sidebar-nav-container">
+                <div class="nav-section-title">Navigation</div>
+                <nav class="sidebar-nav">
+                    <a href="#recommendation" class="nav-item active" data-tab="recommendation" id="nav-recommendation">
+                        <div class="nav-icon"><i class="fa-solid fa-sliders"></i></div>
+                        <span class="nav-label">Recommendation</span>
+                    </a>
+                    <a href="#materials" class="nav-item" data-tab="materials" id="nav-materials">
+                        <div class="nav-icon"><i class="fa-solid fa-boxes-stacked"></i></div>
+                        <span class="nav-label">Materials &amp; Data</span>
+                    </a>
+                    <a href="#analysis" class="nav-item" data-tab="analysis" id="nav-analysis">
+                        <div class="nav-icon"><i class="fa-solid fa-chart-pie"></i></div>
+                        <span class="nav-label">Analytics &amp; MAP</span>
+                    </a>
+                    <a href="#sources" class="nav-item" data-tab="sources" id="nav-sources">
+                        <div class="nav-icon"><i class="fa-solid fa-database"></i></div>
+                        <span class="nav-label">Data &amp; Sources</span>
+                    </a>
+                    <a href="#settings" class="nav-item" data-tab="settings" id="nav-settings">
+                        <div class="nav-icon"><i class="fa-solid fa-gear"></i></div>
+                        <span class="nav-label">Settings &amp; Info</span>
+                    </a>
+                </nav>
+
+                <div class="nav-section-title">Quick Actions</div>
+                <div class="sidebar-quick-links">
+                    <a href="{{ url_for('spec_sheet', commodity=default_commodity if default_commodity is defined else 'Potato Chips (Fried Crisps)') }}" id="sidebar-spec-link" target="_blank" class="quick-link-item">
+                        <i class="fa-solid fa-file-pdf"></i>
+                        <span>Export Spec Sheet</span>
+                    </a>
+                    <button type="button" class="quick-link-item" id="sidebar-qr-trigger">
+                        <i class="fa-solid fa-qrcode"></i>
+                        <span>Digital Smart Tag</span>
+                    </button>
+                </div>
             </div>
+
+            <div class="sidebar-footer">
+                <div class="system-status-card">
+                    <div class="status-indicator">
+                        <span class="pulse-dot"></span>
+                        <span class="status-text">Engine Ready</span>
+                    </div>
+                    <div class="status-sub">ASTM • FSSAI • TRANSMAT</div>
+                </div>
+                <div class="gov-affiliation">
+                    <span class="flag">🇮🇳</span> MoFPI &bull; SIH ID: 26236
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Wrapper -->
+        <div class="app-main-wrapper">
+            <!-- Top App Bar -->
+            <header class="app-topbar">
+                <div class="topbar-left">
+                    <button class="mobile-menu-toggle" id="sidebar-toggle" aria-label="Toggle Sidebar">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <div class="topbar-title-wrap">
+                        <span class="app-logo-inline">
+                            <i class="fa-solid fa-box-archive text-emerald"></i>
+                            <strong>SafeStoreAI</strong>
+                        </span>
+                        <span class="topbar-divider">/</span>
+                        <span class="topbar-subtitle" id="topbar-current-view">Intelligent Food Packaging Recommendation System</span>
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="tagline-pills">
+                        <span class="tag-pill"><i class="fa-solid fa-leaf text-emerald"></i> Smarter Packaging</span>
+                        <span class="tag-pill-dot">•</span>
+                        <span class="tag-pill"><i class="fa-solid fa-shield-heart text-emerald"></i> Safer Food</span>
+                        <span class="tag-pill-dot">•</span>
+                        <span class="tag-pill"><i class="fa-solid fa-recycle text-emerald"></i> Less Waste</span>
+                    </div>
+
+                    <a href="{{ url_for('spec_sheet', commodity=default_commodity if default_commodity is defined else 'Potato Chips (Fried Crisps)') }}" id="topbar-spec-btn" target="_blank" class="btn btn-outline-sm">
+                        <i class="fa-solid fa-file-arrow-down"></i>
+                        <span>MoFPI Spec Sheet</span>
+                    </a>
+                </div>
+            </header>
+
+            <!-- Main Dynamic Content Container -->
+            <main class="app-content-body">
+                {% block content %}{% endblock %}
+            </main>
+
+            <!-- Compact Minimal Footer -->
+            <footer class="app-footer">
+                <div class="footer-left">
+                    <span class="footer-copy">&copy; 2026 Ministry of Food Processing Industries (MoFPI) &bull; SafeStoreAI Engine</span>
+                </div>
+                <div class="footer-right">
+                    <span class="footer-tag"><i class="fa-solid fa-circle-check text-emerald"></i> ASTM D3985 &bull; ASTM F1249 &bull; ISO 14040</span>
+                </div>
+            </footer>
         </div>
     </div>
 
-    <!-- Main Navigation Header -->
-    <header class="main-header">
-        <div class="container nav-wrapper">
-            <a href="{{ url_for('index') }}" class="brand-logo">
-                <div class="logo-icon">
-                    <i class="fa-solid fa-box-open"></i>
+    <!-- QR Code Modal Dialog -->
+    <div class="modal-overlay" id="qr-modal" aria-hidden="true">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <i class="fa-solid fa-qrcode text-emerald"></i>
+                    <h3>Digital Traceability Smart Tag</h3>
                 </div>
-                <div class="brand-text">
-                    <span class="brand-name">SafeStore<span class="brand-accent">AI</span></span>
-                    <span class="brand-sub">Intelligent Food Packaging Recommendation System</span>
-                </div>
-            </a>
-            <nav class="nav-links">
-                <a href="{{ url_for('index') }}" class="nav-link {% if request.endpoint == 'index' %}active{% endif %}">
-                    <i class="fa-solid fa-sliders"></i> Recommender
-                </a>
-                <a href="{{ url_for('materials') }}" class="nav-link {% if request.endpoint == 'materials' %}active{% endif %}">
-                    <i class="fa-solid fa-database"></i> Materials & Laminates
-                </a>
-                <a href="{{ url_for('audit') }}" class="nav-link {% if request.endpoint == 'audit' %}active{% endif %}">
-                    <i class="fa-solid fa-chart-line"></i> Data Audit & ML
-                </a>
-            </nav>
-        </div>
-    </header>
-
-    <!-- Main Dynamic Content -->
-    <main class="page-content">
-        {% block content %}{% endblock %}
-    </main>
-
-    <!-- Footer -->
-    <footer class="main-footer">
-        <div class="container footer-content">
-            <div class="footer-col">
-                <div class="footer-brand">
-                    <i class="fa-solid fa-shield-halved"></i> SafeStore-AI Decision Support
-                </div>
-                <p class="footer-desc">
-                    AI-powered engineering system optimizing barrier properties (OTR, WVTR), modified atmosphere packaging (MAP),
-                    and sustainable laminate alternatives for Indian farmers, startups, and food processors.
-                </p>
+                <button class="modal-close" id="modal-close-btn">&times;</button>
             </div>
-            <div class="footer-col">
-                <h4>System Standards</h4>
-                <ul>
-                    <li><i class="fa-solid fa-circle-check"></i> ASTM D3985 (OTR Testing)</li>
-                    <li><i class="fa-solid fa-circle-check"></i> ASTM F1249 (WVTR Testing)</li>
-                    <li><i class="fa-solid fa-circle-check"></i> FSSAI Packaging Norms 2018</li>
-                    <li><i class="fa-solid fa-circle-check"></i> ISO 14040 Lifecycle Sustainability</li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <h4>MoFPI Initiative</h4>
-                <p class="small-text">Developed under the Agriculture, FoodTech & Rural Development theme to reduce harvest & transit food losses.</p>
-                <div class="gov-tag">MoFPI Decision Support Tool v1.0</div>
+            <div class="modal-body">
+                <div class="modal-qr-layout">
+                    <div id="modal-qrcode-box" class="modal-qr-container"></div>
+                    <div class="modal-qr-info">
+                        <h4 id="modal-qr-commodity">Potato Chips (Fried Crisps)</h4>
+                        <div class="batch-code" id="modal-qr-code">BATCH-MOFPI-2026-OK</div>
+                        <p class="modal-qr-desc">
+                            Scan to access certified laboratory barrier specifications, ASTM compliance indices,
+                            recommended gas flushing composition, and MoFPI food safety audit trail.
+                        </p>
+                        <div class="modal-actions">
+                            <button class="btn btn-primary btn-sm" id="btn-modal-print">
+                                <i class="fa-solid fa-print"></i> Print Packaging Label
+                            </button>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
-        <div class="sub-footer">
-            <div class="container">
-                <p>&copy; 2026 Ministry of Food Processing Industries (MoFPI). All Rights Reserved.</p>
-            </div>
-        </div>
-    </footer>
+    </div>
 
     <!-- Scripts -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>

@@ -1,422 +1,1073 @@
 {% extends "base.html" %}
 
-{% block title %}SafeStore-AI | MoFPI Intelligent Packaging Recommender{% endblock %}
+{% block title %}SafeStoreAI | Intelligent Food Packaging Recommendation System{% endblock %}
 
 {% block content %}
-<div class="container app-container">
-    <!-- Hero Banner -->
-    <section class="hero-section">
-        <div class="hero-text">
-            <span class="badge-hero"><i class="fa-solid fa-sparkles"></i> AI-Powered Decision Support</span>
-            <h1>Intelligent Food Packaging Material Recommendation System</h1>
-            <p>
-                Optimize shelf-life, barrier parameters (OTR &amp; WVTR), Modified Atmosphere Packaging (MAP),
-                and eco-friendly packaging structures tailored specifically for Indian agricultural and processed food commodities.
-            </p>
+<div class="dashboard-container">
+    <!-- Top Horizontal Tab Navigation Switcher -->
+    <div class="tab-nav-bar">
+        <div class="tab-pills">
+            <button type="button" class="tab-pill active" data-tab-target="recommendation">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <span>Recommendation</span>
+            </button>
+            <button type="button" class="tab-pill" data-tab-target="materials">
+                <i class="fa-solid fa-boxes-stacked"></i>
+                <span>Materials</span>
+                <span class="tab-badge">{{ total_materials if total_materials is defined else '12' }}</span>
+            </button>
+            <button type="button" class="tab-pill" data-tab-target="analysis">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>Analysis &amp; MAP</span>
+            </button>
+            <button type="button" class="tab-pill" data-tab-target="sources">
+                <i class="fa-solid fa-database"></i>
+                <span>Data &amp; Sources</span>
+            </button>
+            <button type="button" class="tab-pill" data-tab-target="settings">
+                <i class="fa-solid fa-sliders"></i>
+                <span>System Info</span>
+            </button>
         </div>
-        <div class="hero-metrics">
-            <div class="metric-card">
-                <span class="metric-val">20+</span>
-                <span class="metric-lbl">Commodity Profiles</span>
+
+        <div class="tab-actions">
+            <span class="live-tag"><span class="pulse-emerald"></span> Realtime Engine</span>
+        </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- TAB 1: RECOMMENDATION (MAIN WORKFLOW & TOP RECOMMENDATION)                 -->
+    <!-- ========================================================================= -->
+    <div class="tab-content active" id="tab-pane-recommendation" data-tab-content="recommendation">
+        <!-- Compact Hero Welcome Strip -->
+        <div class="welcome-banner">
+            <div class="welcome-text">
+                <div class="welcome-badge">
+                    <i class="fa-solid fa-leaf text-emerald"></i> Welcome to SafeStoreAI
+                </div>
+                <h2>Find the right packaging for your food commodity</h2>
+                <p>Get AI-powered recommendations based on shelf life, storage conditions, and food barrier properties.</p>
             </div>
-            <div class="metric-card">
-                <span class="metric-val">ASTM</span>
-                <span class="metric-lbl">Calibrated Standards</span>
-            </div>
-            <div class="metric-card">
-                <span class="metric-val">MAP</span>
-                <span class="metric-lbl">Gas Equilibrium Engine</span>
+            <div class="welcome-chips">
+                <div class="feature-chip"><i class="fa-solid fa-bolt"></i> Realtime Kinetics</div>
+                <div class="feature-chip"><i class="fa-solid fa-shield-halved"></i> ASTM Calibrated</div>
+                <div class="feature-chip"><i class="fa-solid fa-seedling"></i> Eco Alternatives</div>
             </div>
         </div>
-    </section>
 
-    <!-- Main Workspace Grid -->
-    <div class="workspace-grid">
-        <!-- LEFT: INPUT CONTROLS -->
-        <aside class="panel input-panel">
-            <div class="panel-header">
-                <h2><i class="fa-solid fa-sliders"></i> Commodity &amp; Logistics Parameters</h2>
-                <span class="panel-subtitle">Select a commodity or customize parameters</span>
+        <!-- 2-Column Responsive Dashboard Layout -->
+        <div class="recommendation-grid">
+            <!-- LEFT COLUMN: COMPACT INPUT FORM -->
+            <div class="input-column">
+                <form id="recommendation-form" class="saas-form" autocomplete="off">
+                    <!-- Card 1: Food Details -->
+                    <div class="form-card">
+                        <div class="card-head">
+                            <div class="card-icon"><i class="fa-solid fa-utensils"></i></div>
+                            <div>
+                                <h3 class="card-title">Food Details</h3>
+                                <p class="card-subtitle">Select commodity profile to auto-fill properties</p>
+                            </div>
+                        </div>
+
+                        <div class="card-body">
+                            <!-- Commodity Dropdown -->
+                            <div class="form-field">
+                                <label for="commodity-select" class="field-label">
+                                    <i class="fa-solid fa-bowl-food"></i> Commodity
+                                </label>
+                                <div class="select-wrapper">
+                                    <select id="commodity-select" name="commodity_name" class="form-select select-styled">
+                                        {% for cat in categories %}
+                                        <optgroup label="{{ cat }}">
+                                            {% for name, item in commodities.items() %}
+                                                {% if item.category == cat %}
+                                                <option value="{{ name }}" {% if name == default_commodity %}selected{% endif %}>
+                                                    {{ name }}
+                                                </option>
+                                                {% endif %}
+                                            {% endfor %}
+                                        </optgroup>
+                                        {% endfor %}
+                                        <option value="Custom Commodity">&#9881; Custom Commodity (Manual Input)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Category Display Field -->
+                            <div class="form-field">
+                                <label for="category-input" class="field-label">
+                                    <i class="fa-solid fa-tag"></i> Category
+                                </label>
+                                <div class="input-icon-wrapper">
+                                    <input type="text" id="category-input" name="category" class="form-input readonly-input" value="{{ default_profile.category }}" readonly>
+                                    <span class="field-adornment"><i class="fa-solid fa-lock text-muted"></i></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Storage & Environment -->
+                    <div class="form-card">
+                        <div class="card-head">
+                            <div class="card-icon"><i class="fa-solid fa-cloud-sun"></i></div>
+                            <div>
+                                <h3 class="card-title">Storage &amp; Environment</h3>
+                                <p class="card-subtitle">Define target shelf life and ambient warehouse climate</p>
+                            </div>
+                        </div>
+
+                        <div class="card-body">
+                            <div class="form-grid-3">
+                                <!-- Temperature -->
+                                <div class="form-field">
+                                    <label for="temp-input" class="field-label" title="Storage Temperature">
+                                        <i class="fa-solid fa-temperature-half"></i> Storage Temp
+                                    </label>
+                                    <div class="input-unit-wrapper">
+                                        <input type="number" step="0.5" id="temp-input" name="storage_temp_C" class="form-input" value="{{ default_profile.storage_temp_C }}">
+                                        <span class="unit-label">°C</span>
+                                    </div>
+                                </div>
+
+                                <!-- Relative Humidity -->
+                                <div class="form-field">
+                                    <label for="rh-input" class="field-label" title="Relative Humidity">
+                                        <i class="fa-solid fa-droplet"></i> Rel. Humidity
+                                    </label>
+                                    <div class="input-unit-wrapper">
+                                        <input type="number" step="1" min="5" max="100" id="rh-input" name="rh_pct" class="form-input" value="{{ default_profile.rh_pct }}">
+                                        <span class="unit-label">%</span>
+                                    </div>
+                                </div>
+
+                                <!-- Target Shelf Life -->
+                                <div class="form-field">
+                                    <label for="shelf-life-input" class="field-label" title="Target Shelf Life">
+                                        <i class="fa-solid fa-calendar-days"></i> Shelf Life
+                                    </label>
+                                    <div class="input-unit-wrapper">
+                                        <input type="number" step="1" min="1" max="1000" id="shelf-life-input" name="desired_shelf_life_days" class="form-input font-bold text-emerald" value="{{ default_profile.target_shelf_life_days }}">
+                                        <span class="unit-label">days</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Food Properties (Intrinsic) -->
+                    <div class="form-card">
+                        <div class="card-head">
+                            <div class="card-icon"><i class="fa-solid fa-flask-vial"></i></div>
+                            <div>
+                                <h3 class="card-title">Food Properties <span class="tag-opt">Intrinsic</span></h3>
+                                <p class="card-subtitle">Key degradation drivers (moisture sorption &amp; oxidation)</p>
+                            </div>
+                        </div>
+
+                        <div class="card-body">
+                            <div class="form-grid-2">
+                                <!-- Moisture -->
+                                <div class="form-field">
+                                    <label for="moisture-input" class="field-label">
+                                        <i class="fa-solid fa-water"></i> Moisture Content
+                                    </label>
+                                    <div class="input-unit-wrapper">
+                                        <input type="number" step="0.1" min="0" max="100" id="moisture-input" name="moisture_pct" class="form-input" value="{{ default_profile.moisture_pct }}">
+                                        <span class="unit-label">%</span>
+                                    </div>
+                                </div>
+
+                                <!-- Fat / Oil -->
+                                <div class="form-field">
+                                    <label for="fat-input" class="field-label">
+                                        <i class="fa-solid fa-fire-flame-simple"></i> Fat / Oil Content
+                                    </label>
+                                    <div class="input-unit-wrapper">
+                                        <input type="number" step="0.1" min="0" max="100" id="fat-input" name="fat_pct" class="form-input" value="{{ default_profile.fat_pct }}">
+                                        <span class="unit-label">%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 4: Collapsible Advanced Parameters -->
+                    <div class="accordion-card">
+                        <button type="button" class="accordion-toggle" id="btn-toggle-advanced" aria-expanded="false">
+                            <div class="toggle-left">
+                                <i class="fa-solid fa-sliders text-emerald"></i>
+                                <span>Advanced Parameters <small class="text-muted">(pH, Respiration, Logistics)</small></span>
+                            </div>
+                            <i class="fa-solid fa-chevron-down toggle-icon" id="advanced-chevron"></i>
+                        </button>
+
+                        <div class="accordion-panel" id="advanced-panel" style="display: none;">
+                            <div class="accordion-inner">
+                                <div class="form-grid-2">
+                                    <!-- pH -->
+                                    <div class="form-field">
+                                        <label for="ph-input" class="field-label">
+                                            <i class="fa-solid fa-vial"></i> pH Level
+                                        </label>
+                                        <input type="number" step="0.1" min="1" max="14" id="ph-input" name="ph" class="form-input" value="{{ default_profile.ph }}">
+                                    </div>
+
+                                    <!-- Respiration Class -->
+                                    <div class="form-field">
+                                        <label for="respiration-class" class="field-label">
+                                            <i class="fa-solid fa-seedling"></i> Respiration Class
+                                        </label>
+                                        <select id="respiration-class" name="respiration_class" class="form-select">
+                                            <option value="None" {% if default_profile.respiration_class == 'None' %}selected{% endif %}>None (Processed / Dry)</option>
+                                            <option value="Low" {% if default_profile.respiration_class == 'Low' %}selected{% endif %}>Low (Potatoes/Grains)</option>
+                                            <option value="Moderate" {% if default_profile.respiration_class == 'Moderate' %}selected{% endif %}>Moderate (Apples/Tomatoes)</option>
+                                            <option value="High" {% if default_profile.respiration_class == 'High' %}selected{% endif %}>High (Mangoes/Bananas)</option>
+                                            <option value="Extremely High" {% if default_profile.respiration_class == 'Extremely High' %}selected{% endif %}>Extremely High (Mushrooms)</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-grid-2">
+                                    <!-- Respiration Rate -->
+                                    <div class="form-field">
+                                        <label for="respiration-rate" class="field-label">
+                                            <i class="fa-solid fa-lungs"></i> Respiration Rate
+                                        </label>
+                                        <div class="input-unit-wrapper">
+                                            <input type="number" step="0.1" min="0" id="respiration-rate" name="respiration_rate_mg_co2_kg_h" class="form-input" value="{{ default_profile.respiration_rate_mg_co2_kg_h }}">
+                                            <span class="unit-label">mg CO₂/kg·h</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Storage Environment -->
+                                    <div class="form-field">
+                                        <label for="storage-type" class="field-label">
+                                            <i class="fa-solid fa-warehouse"></i> Storage Type
+                                        </label>
+                                        <select id="storage-type" name="storage_type" class="form-select">
+                                            <option value="ambient" {% if default_profile.storage_type == 'ambient' %}selected{% endif %}>Ambient (18 - 30°C)</option>
+                                            <option value="chilled" {% if default_profile.storage_type == 'chilled' %}selected{% endif %}>Chilled (0 - 4°C)</option>
+                                            <option value="frozen" {% if default_profile.storage_type == 'frozen' %}selected{% endif %}>Frozen (&lt; -18°C)</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <!-- Logistics / Transit -->
+                                <div class="form-field">
+                                    <label for="transport-input" class="field-label">
+                                        <i class="fa-solid fa-truck-moving"></i> Transit &amp; Handling Stress
+                                    </label>
+                                    <select id="transport-input" name="transport_condition" class="form-select">
+                                        <option value="Standard Logistics" selected>Standard Domestic Transit (Smooth handling)</option>
+                                        <option value="Rough Rural Transit / High Vibration">Rough Rural Transit (High vibration &amp; puncture risk)</option>
+                                        <option value="Long Distance Cold Chain Export">Export Cold Chain (Marine container / air freight)</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Button -->
+                    <div class="form-actions">
+                        <button type="submit" id="btn-submit" class="btn btn-primary btn-block btn-lg">
+                            <span class="btn-text">Get Recommendation</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </form>
             </div>
 
-            <form id="recommendation-form" class="recommend-form">
-                <!-- Commodity Selection -->
-                <div class="form-group">
-                    <label for="commodity-select">
-                        <i class="fa-solid fa-apple-whole"></i> Select Food Commodity
-                    </label>
-                    <select id="commodity-select" name="commodity_name" class="form-control select-primary">
-                        {% for cat in categories %}
-                        <optgroup label="{{ cat }}">
-                            {% for name, item in commodities.items() %}
-                                {% if item.category == cat %}
-                                <option value="{{ name }}" {% if name == default_commodity %}selected{% endif %}>
-                                    {{ name }}
-                                </option>
-                                {% endif %}
-                            {% endfor %}
-                        </optgroup>
-                        {% endfor %}
-                        <option value="Custom Commodity">&#9881; Custom Commodity (Manual Input)</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label for="category-input"><i class="fa-solid fa-tags"></i> Commodity Category</label>
-                    <input type="text" id="category-input" name="category" class="form-control" value="{{ default_profile.category }}" readonly>
-                </div>
-
-                <!-- Accordion Section: Food Properties -->
-                <div class="form-section-title">
-                    <i class="fa-solid fa-flask-vial"></i> Food Properties (Intrinsic)
-                </div>
-
-                <div class="form-row">
-                    <div class="form-group col-half">
-                        <label for="moisture-input">Moisture Content (%)</label>
-                        <input type="number" step="0.1" min="0" max="100" id="moisture-input" name="moisture_pct" class="form-control" value="{{ default_profile.moisture_pct }}">
-                    </div>
-                    <div class="form-group col-half">
-                        <label for="fat-input">Fat / Oil Content (%)</label>
-                        <input type="number" step="0.1" min="0" max="100" id="fat-input" name="fat_pct" class="form-control" value="{{ default_profile.fat_pct }}">
-                    </div>
-                </div>
-
-                <div class="form-row">
-                    <div class="form-group col-half">
-                        <label for="ph-input">pH Level</label>
-                        <input type="number" step="0.1" min="1" max="14" id="ph-input" name="ph" class="form-control" value="{{ default_profile.ph }}">
-                    </div>
-                    <div class="form-group col-half">
-                        <label for="respiration-class">Respiration Class</label>
-                        <select id="respiration-class" name="respiration_class" class="form-control">
-                            <option value="None" {% if default_profile.respiration_class == 'None' %}selected{% endif %}>None (Processed)</option>
-                            <option value="Low" {% if default_profile.respiration_class == 'Low' %}selected{% endif %}>Low (Potatoes/Grains)</option>
-                            <option value="Moderate" {% if default_profile.respiration_class == 'Moderate' %}selected{% endif %}>Moderate (Apples/Tomatoes)</option>
-                            <option value="High" {% if default_profile.respiration_class == 'High' %}selected{% endif %}>High (Mangoes/Bananas)</option>
-                            <option value="Extremely High" {% if default_profile.respiration_class == 'Extremely High' %}selected{% endif %}>Extremely High (Mushrooms/Berries)</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label for="respiration-rate">
-                        Respiration Rate (mg CO₂/kg·h)
-                        <span class="info-tip" title="Crucial for fresh fruits & vegetables. Micro-perforated film is required if > 2.0">ℹ</span>
-                    </label>
-                    <input type="number" step="0.1" min="0" id="respiration-rate" name="respiration_rate_mg_co2_kg_h" class="form-control" value="{{ default_profile.respiration_rate_mg_co2_kg_h }}">
-                </div>
-
-                <!-- Accordion Section: Storage & Logistics -->
-                <div class="form-section-title">
-                    <i class="fa-solid fa-truck-ramp-box"></i> Storage &amp; Transit Logistics
-                </div>
-
-                <div class="form-row">
-                    <div class="form-group col-half">
-                        <label for="storage-type">Storage Environment</label>
-                        <select id="storage-type" name="storage_type" class="form-control">
-                            <option value="ambient" {% if default_profile.storage_type == 'ambient' %}selected{% endif %}>Ambient (18 - 30°C)</option>
-                            <option value="chilled" {% if default_profile.storage_type == 'chilled' %}selected{% endif %}>Chilled (0 - 4°C)</option>
-                            <option value="frozen" {% if default_profile.storage_type == 'frozen' %}selected{% endif %}>Frozen (&lt; -18°C)</option>
-                        </select>
-                    </div>
-                    <div class="form-group col-half">
-                        <label for="temp-input">Storage Temp (°C)</label>
-                        <input type="number" step="0.5" id="temp-input" name="storage_temp_C" class="form-control" value="{{ default_profile.storage_temp_C }}">
-                    </div>
-                </div>
-
-                <div class="form-row">
-                    <div class="form-group col-half">
-                        <label for="rh-input">Relative Humidity (%)</label>
-                        <input type="number" step="1" min="10" max="100" id="rh-input" name="rh_pct" class="form-control" value="{{ default_profile.rh_pct }}">
-                    </div>
-                    <div class="form-group col-half">
-                        <label for="shelf-life-input">Target Shelf Life (Days)</label>
-                        <input type="number" step="1" min="1" max="1000" id="shelf-life-input" name="desired_shelf_life_days" class="form-control" value="{{ default_profile.target_shelf_life_days }}">
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label for="transport-input"><i class="fa-solid fa-road"></i> Transit &amp; Handling Stress</label>
-                    <select id="transport-input" name="transport_condition" class="form-control">
-                        <option value="Standard Logistics" selected>Standard Domestic Transit (Smooth handling)</option>
-                        <option value="Rough Rural Transit / High Vibration">Rough Rural Transit (High vibration &amp; puncture risk)</option>
-                        <option value="Long Distance Cold Chain Export">Export Cold Chain (Marine container / air freight)</option>
-                    </select>
-                </div>
-
-                <button type="submit" id="btn-submit" class="btn btn-primary btn-block">
-                    <i class="fa-solid fa-wand-magic-sparkles"></i> Run Recommendation Engine
-                </button>
-            </form>
-        </aside>
-
-        <!-- RIGHT: OUTPUT DASHBOARD -->
-        <main class="panel results-panel">
-            <div class="panel-header flex-header">
-                <div>
-                    <h2><i class="fa-solid fa-chart-pie"></i> Recommendation Analysis</h2>
-                    <span id="results-for-label" class="panel-subtitle">Displaying recommendations for: <strong>{{ default_commodity }}</strong></span>
-                </div>
-                <div class="header-actions">
-                    <a href="{{ url_for('spec_sheet', commodity=default_commodity) }}" id="btn-export-spec" target="_blank" class="btn btn-outline btn-sm">
-                        <i class="fa-solid fa-file-pdf"></i> Official MoFPI Spec Sheet
-                    </a>
-                </div>
-            </div>
-
-            <!-- KEY BARRIER REQUIREMENTS STRIP -->
-            <div class="kpi-banner">
-                <div class="kpi-box">
-                    <span class="kpi-title"><i class="fa-solid fa-wind"></i> Max Allowable OTR</span>
-                    <span class="kpi-value" id="kpi-otr">{{ initial_recommendation.barrier_requirements.max_allowable_otr }}</span>
-                    <span class="kpi-unit">cm³/m²·day·atm</span>
-                </div>
-                <div class="kpi-box">
-                    <span class="kpi-title"><i class="fa-solid fa-droplet"></i> Max Allowable WVTR</span>
-                    <span class="kpi-value" id="kpi-wvtr">{{ initial_recommendation.barrier_requirements.max_allowable_wvtr }}</span>
-                    <span class="kpi-unit">g/m²·day</span>
-                </div>
-                <div class="kpi-box">
-                    <span class="kpi-title"><i class="fa-solid fa-calendar-check"></i> Achievable Shelf Life</span>
-                    <span class="kpi-value text-accent" id="kpi-shelf-life">{{ initial_recommendation.primary_recommendation.predicted_shelf_life_days }}</span>
-                    <span class="kpi-unit">Days</span>
-                </div>
-                <div class="kpi-box">
-                    <span class="kpi-title"><i class="fa-solid fa-seedling"></i> Film Permeability</span>
-                    <span class="kpi-value" id="kpi-film-type">
-                        {% if initial_recommendation.barrier_requirements.is_fresh_produce %}Breathable (EMAP){% else %}High Barrier{% endif %}
-                    </span>
-                    <span class="kpi-unit">Respiration Class</span>
-                </div>
-            </div>
-
-            <!-- RECOMMENDATIONS CARDS (3 TIERS) -->
-            <div class="rec-cards-container">
-                <!-- 1. PRIMARY RECOMMENDATION -->
-                <div class="rec-card primary-card">
-                    <div class="rec-badge badge-primary">
-                        <i class="fa-solid fa-award"></i> Optimal Commercial Solution (Rank #1)
-                    </div>
-                    <div class="rec-card-header">
-                        <h3 id="prim-name">{{ initial_recommendation.primary_recommendation.material.name }}</h3>
-                        <div class="score-pill">
-                            <span class="score-num" id="prim-score">{{ initial_recommendation.primary_recommendation.total_score }}</span>
-                            <span class="score-text">Match Score</span>
+            <!-- RIGHT COLUMN: RECOMMENDATION RESULTS -->
+            <div class="output-column">
+                <!-- Main Recommendation Hero Card -->
+                <div class="rec-hero-card">
+                    <div class="rec-hero-head">
+                        <div class="rec-hero-badge">
+                            <i class="fa-solid fa-sparkles"></i> Recommended Packaging
+                        </div>
+                        <div class="rec-hero-status">
+                            <span class="rank-badge"><i class="fa-solid fa-award"></i> Rank #1 Solution</span>
                         </div>
                     </div>
-                    <p class="rec-structure" id="prim-structure">
-                        <strong>Laminate Structure:</strong> <span>{{ initial_recommendation.primary_recommendation.material.structure }}</span>
-                    </p>
-                    <div class="specs-grid">
-                        <div class="spec-item">
-                            <span class="spec-label">Thickness</span>
-                            <span class="spec-val" id="prim-thickness">{{ initial_recommendation.primary_recommendation.material.thickness_um }} µm</span>
-                        </div>
-                        <div class="spec-item">
-                            <span class="spec-label">OTR Barrier</span>
-                            <span class="spec-val" id="prim-otr">{{ initial_recommendation.primary_recommendation.material.typical_otr }} cm³/m²·d</span>
-                        </div>
-                        <div class="spec-item">
-                            <span class="spec-label">WVTR Barrier</span>
-                            <span class="spec-val" id="prim-wvtr">{{ initial_recommendation.primary_recommendation.material.typical_wvtr }} g/m²·d</span>
-                        </div>
-                        <div class="spec-item">
-                            <span class="spec-label">Puncture Strength</span>
-                            <span class="spec-val" id="prim-puncture">{{ initial_recommendation.primary_recommendation.material.puncture_resistance }}</span>
-                        </div>
-                    </div>
-                    <div class="spec-extra">
-                        <div><strong>Sealability:</strong> <span id="prim-seal">{{ initial_recommendation.primary_recommendation.material.sealability }}</span></div>
-                        <div><strong>Recyclability:</strong> <span id="prim-recycling" class="badge-recycling">{{ initial_recommendation.primary_recommendation.material.recyclability_grade }}</span></div>
-                    </div>
-                </div>
 
-                <!-- 2. ECO-FRIENDLY BIO ALTERNATIVE -->
-                <div class="rec-card eco-card">
-                    <div class="rec-badge badge-eco">
-                        <i class="fa-solid fa-leaf"></i> Sustainable / Bio-Based Alternative
-                    </div>
-                    <div class="rec-card-header">
-                        <h3 id="eco-name">{{ initial_recommendation.eco_recommendation.material.name }}</h3>
-                        <div class="score-pill green">
-                            <span class="score-num" id="eco-score">{{ initial_recommendation.eco_recommendation.total_score }}</span>
-                            <span class="score-text">Eco Score</span>
-                        </div>
-                    </div>
-                    <p class="rec-structure" id="eco-structure">
-                        <strong>Structure:</strong> <span>{{ initial_recommendation.eco_recommendation.material.structure }}</span>
-                    </p>
-                    <div class="specs-grid">
-                        <div class="spec-item">
-                            <span class="spec-label">Thickness</span>
-                            <span class="spec-val" id="eco-thickness">{{ initial_recommendation.eco_recommendation.material.thickness_um }} µm</span>
-                        </div>
-                        <div class="spec-item">
-                            <span class="spec-label">Carbon Footprint</span>
-                            <span class="spec-val" id="eco-carbon">{{ initial_recommendation.eco_recommendation.material.carbon_footprint_kg_co2_per_kg }} kg CO₂/kg</span>
-                        </div>
-                        <div class="spec-item">
-                            <span class="spec-label">Shelf Life Est.</span>
-                            <span class="spec-val" id="eco-shelf-life">{{ initial_recommendation.eco_recommendation.predicted_shelf_life_days }} Days</span>
-                        </div>
-                        <div class="spec-item">
-                            <span class="spec-label">Cost Tier</span>
-                            <span class="spec-val" id="eco-cost">{{ initial_recommendation.eco_recommendation.material.cost_tier }}</span>
-                        </div>
-                    </div>
-                    <div class="spec-extra">
-                        <div><strong>Eco Feature:</strong> <span id="eco-tag">{{ initial_recommendation.eco_recommendation.material.sustainability_tag }}</span></div>
-                        <div><strong>Recyclability:</strong> <span id="eco-recycling" class="badge-recycling eco">{{ initial_recommendation.eco_recommendation.material.recyclability_grade }}</span></div>
-                    </div>
-                </div>
-
-                <!-- 3. ECONOMICAL / FARMER LOCAL OPTION -->
-                <div class="rec-card econ-card">
-                    <div class="rec-badge badge-econ">
-                        <i class="fa-solid fa-hand-holding-dollar"></i> Cost-Optimized / Local MSME Option
-                    </div>
-                    <div class="rec-card-header">
-                        <h3 id="econ-name">{{ initial_recommendation.economical_recommendation.material.name }}</h3>
-                        <div class="score-pill neutral">
-                            <span class="score-num" id="econ-score">{{ initial_recommendation.economical_recommendation.total_score }}</span>
-                            <span class="score-text">Score</span>
-                        </div>
-                    </div>
-                    <p class="rec-structure" id="econ-structure">
-                        <strong>Structure:</strong> <span>{{ initial_recommendation.economical_recommendation.material.structure }}</span>
-                    </p>
-                    <div class="specs-grid">
-                        <div class="spec-item">
-                            <span class="spec-label">Thickness</span>
-                            <span class="spec-val" id="econ-thickness">{{ initial_recommendation.economical_recommendation.material.thickness_um }} µm</span>
-                        </div>
-                        <div class="spec-item">
-                            <span class="spec-label">Cost Tier</span>
-                            <span class="spec-val" id="econ-cost">{{ initial_recommendation.economical_recommendation.material.cost_tier }}</span>
-                        </div>
-                        <div class="spec-item">
-                            <span class="spec-label">Shelf Life Est.</span>
-                            <span class="spec-val" id="econ-shelf-life">{{ initial_recommendation.economical_recommendation.predicted_shelf_life_days }} Days</span>
-                        </div>
-                        <div class="spec-item">
-                            <span class="spec-label">Puncture Strength</span>
-                            <span class="spec-val" id="econ-puncture">{{ initial_recommendation.economical_recommendation.material.puncture_resistance }}</span>
-                        </div>
-                    </div>
-                    <div class="spec-extra">
-                        <div><strong>Local Availability:</strong> High (Standard Indian supply chains)</div>
-                        <div><strong>Recyclability:</strong> <span id="econ-recycling" class="badge-recycling">{{ initial_recommendation.economical_recommendation.material.recyclability_grade }}</span></div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- MAP GAS COMPOSITION & ACTIVE PACKAGING SECTION -->
-            <div class="feature-split-grid">
-                <!-- MAP Panel -->
-                <div class="sub-panel map-panel">
-                    <div class="sub-panel-header">
-                        <h3><i class="fa-solid fa-flask"></i> Modified Atmosphere Packaging (MAP) Engine</h3>
-                        <span id="map-status-pill" class="badge-pill {% if initial_recommendation.map_specifications.is_applicable %}active{% else %}inactive{% endif %}">
-                            {% if initial_recommendation.map_specifications.is_applicable %}MAP Recommended{% else %}Standard Pack{% endif %}
-                        </span>
-                    </div>
-
-                    <div class="gas-bars-container">
-                        <div class="gas-metric">
-                            <div class="gas-info">
-                                <span><i class="fa-solid fa-circle text-blue"></i> Oxygen (O₂)</span>
-                                <strong id="map-o2">{{ initial_recommendation.map_specifications.o2_pct }}%</strong>
+                    <div class="rec-hero-body">
+                        <div class="rec-main-header">
+                            <div class="rec-material-info">
+                                <h3 class="rec-material-name" id="prim-name">{{ initial_recommendation.primary_recommendation.material.name }}</h3>
+                                <p class="rec-material-subtitle" id="prim-structure">{{ initial_recommendation.primary_recommendation.material.structure }}</p>
                             </div>
-                            <div class="progress-bar">
-                                <div id="bar-o2" class="bar-fill blue" style="width: {{ initial_recommendation.map_specifications.o2_pct }}%;"></div>
+                            <div class="match-score-card">
+                                <div class="score-chip">
+                                    <i class="fa-solid fa-shield-halved"></i>
+                                    <span class="score-label">Match Score</span>
+                                </div>
+                                <div class="score-value-row">
+                                    <span class="score-big" id="prim-score">{{ initial_recommendation.primary_recommendation.total_score }}</span>
+                                    <span class="score-max">/ 100</span>
+                                </div>
                             </div>
                         </div>
 
-                        <div class="gas-metric">
-                            <div class="gas-info">
-                                <span><i class="fa-solid fa-circle text-purple"></i> Carbon Dioxide (CO₂)</span>
-                                <strong id="map-co2">{{ initial_recommendation.map_specifications.co2_pct }}%</strong>
+                        <!-- 3 Visual Highlight Feature Badges -->
+                        <div class="feature-badges-grid">
+                            <div class="feat-badge-card">
+                                <div class="feat-icon"><i class="fa-solid fa-shield-virus text-emerald"></i></div>
+                                <div class="feat-info">
+                                    <span class="feat-title" id="feat-barrier-title">High Barrier</span>
+                                    <span class="feat-desc" id="feat-barrier-desc">O₂ &bull; Moisture Protected</span>
+                                </div>
                             </div>
-                            <div class="progress-bar">
-                                <div id="bar-co2" class="bar-fill purple" style="width: {{ initial_recommendation.map_specifications.co2_pct }}%;"></div>
+                            <div class="feat-badge-card">
+                                <div class="feat-icon"><i class="fa-solid fa-link text-emerald"></i></div>
+                                <div class="feat-info">
+                                    <span class="feat-title" id="feat-seal-title">{{ initial_recommendation.primary_recommendation.material.sealability.split('(')[0] }}</span>
+                                    <span class="feat-desc" id="feat-seal-desc">Long Shelf Life</span>
+                                </div>
+                            </div>
+                            <div class="feat-badge-card">
+                                <div class="feat-icon"><i class="fa-solid fa-recycle text-emerald"></i></div>
+                                <div class="feat-info">
+                                    <span class="feat-title" id="prim-recycling">{{ initial_recommendation.primary_recommendation.material.recyclability_grade }}</span>
+                                    <span class="feat-desc">Circular Standard</span>
+                                </div>
                             </div>
                         </div>
 
-                        <div class="gas-metric">
-                            <div class="gas-info">
-                                <span><i class="fa-solid fa-circle text-green"></i> Nitrogen (N₂ / Balance)</span>
-                                <strong id="map-n2">{{ initial_recommendation.map_specifications.n2_pct }}%</strong>
+                        <!-- Key Numerical Specs Visual Bar -->
+                        <div class="spec-metrics-bar">
+                            <div class="spec-metric-item">
+                                <span class="spec-metric-label"><i class="fa-solid fa-calendar-check"></i> Shelf Life</span>
+                                <div class="spec-metric-val">
+                                    <strong id="prim-shelf-life">{{ initial_recommendation.primary_recommendation.predicted_shelf_life_days }}</strong>
+                                    <small>days</small>
+                                </div>
                             </div>
-                            <div class="progress-bar">
-                                <div id="bar-n2" class="bar-fill green" style="width: {{ initial_recommendation.map_specifications.n2_pct }}%;"></div>
+                            <div class="spec-metric-divider"></div>
+                            <div class="spec-metric-item">
+                                <span class="spec-metric-label"><i class="fa-solid fa-wind"></i> Material OTR</span>
+                                <div class="spec-metric-val">
+                                    <strong id="prim-otr">{{ initial_recommendation.primary_recommendation.material.typical_otr }}</strong>
+                                    <small>cm³/m²·d</small>
+                                </div>
+                            </div>
+                            <div class="spec-metric-divider"></div>
+                            <div class="spec-metric-item">
+                                <span class="spec-metric-label"><i class="fa-solid fa-droplet"></i> Material WVTR</span>
+                                <div class="spec-metric-val">
+                                    <strong id="prim-wvtr">{{ initial_recommendation.primary_recommendation.material.typical_wvtr }}</strong>
+                                    <small>g/m²·d</small>
+                                </div>
+                            </div>
+                            <div class="spec-metric-divider"></div>
+                            <div class="spec-metric-item">
+                                <span class="spec-metric-label"><i class="fa-solid fa-layer-group"></i> Caliper</span>
+                                <div class="spec-metric-val">
+                                    <strong id="prim-thickness">{{ initial_recommendation.primary_recommendation.material.thickness_um }}</strong>
+                                    <small>µm</small>
+                                </div>
                             </div>
                         </div>
-                    </div>
 
-                    <div class="map-notes">
-                        <p><strong>Preservation Mechanism:</strong> <span id="map-mech">{{ initial_recommendation.map_specifications.mechanism }}</span></p>
-                        <p><strong>Headspace Ratio:</strong> <span id="map-headspace">{{ initial_recommendation.map_specifications.headspace_ratio }}</span></p>
-                        <p class="small-text"><i class="fa-solid fa-triangle-exclamation"></i> <span id="map-spec-note">{{ initial_recommendation.map_specifications.special_requirement }}</span></p>
-                    </div>
-                </div>
+                        <!-- "Why This Recommendation?" Section -->
+                        <div class="why-rec-box">
+                            <div class="why-head">
+                                <i class="fa-solid fa-lightbulb text-emerald"></i>
+                                <h4>Why this recommendation?</h4>
+                            </div>
+                            <ul class="why-list" id="why-rec-list">
+                                <li><i class="fa-solid fa-check text-emerald"></i> <span id="why-reason-1">Best barrier performance for oxygen and moisture ingress prevention.</span></li>
+                                <li><i class="fa-solid fa-check text-emerald"></i> <span id="why-reason-2">Suitable for high-fat and moisture-sensitive food formulations.</span></li>
+                                <li><i class="fa-solid fa-check text-emerald"></i> <span id="why-reason-3">Maintains crispness and organoleptic quality for {{ initial_recommendation.primary_recommendation.predicted_shelf_life_days }}+ days at {{ default_profile.storage_temp_C }}°C / {{ default_profile.rh_pct }}% RH.</span></li>
+                            </ul>
+                        </div>
 
-                <!-- Traceability & QR Code Panel -->
-                <div class="sub-panel qr-panel">
-                    <div class="sub-panel-header">
-                        <h3><i class="fa-solid fa-qrcode"></i> Digital Traceability</h3>
-                        <span class="badge-pill active">Smart Tag</span>
-                    </div>
-                    <div class="qr-body">
-                        <div id="qrcode-box" class="qr-canvas-wrapper"></div>
-                        <div class="qr-details">
-                            <div class="qr-tag-title" id="qr-commodity-title">{{ default_commodity }}</div>
-                            <div class="qr-id" id="qr-spec-code">BATCH-MOFPI-2026-OK</div>
-                            <p class="small-text">Scan for verified barrier specifications, material composition, storage requirements &amp; MoFPI compliance data.</p>
-                            <button id="btn-print-action" class="btn btn-sm btn-outline">
-                                <i class="fa-solid fa-print"></i> Print Packaging Label
+                        <!-- Data Validation Strip Footer -->
+                        <div class="validation-strip">
+                            <div class="val-left">
+                                <i class="fa-solid fa-circle-check text-emerald"></i>
+                                <span>Based on validated food science data (USDA FDC &bull; Food-Pack-Mapper &bull; UC Davis)</span>
+                            </div>
+                            <button type="button" class="btn-link text-emerald" data-tab-target="sources">
+                                View data sources <i class="fa-solid fa-arrow-right"></i>
                             </button>
                         </div>
                     </div>
                 </div>
-            </div>
 
-            <!-- RANKED CANDIDATES TABLE -->
-            <div class="ranked-section">
-                <h3><i class="fa-solid fa-list-ol"></i> Multi-Criteria Evaluated Materials</h3>
-                <div class="table-responsive">
-                    <table class="table-materials">
-                        <thead>
-                            <tr>
-                                <th>Packaging Solution</th>
-                                <th>Thickness</th>
-                                <th>OTR (cm³/m²·d)</th>
-                                <th>WVTR (g/m²·d)</th>
-                                <th>Recyclability</th>
-                                <th>Match Score</th>
-                            </tr>
-                        </thead>
-                        <tbody id="ranked-tbody">
-                            {% for item in initial_recommendation.all_ranked_solutions %}
-                            <tr>
-                                <td>
-                                    <strong>{{ item.material.name }}</strong>
-                                    <div class="text-muted small-text">{{ item.material.type }}</div>
-                                </td>
-                                <td>{{ item.material.thickness_um }} µm</td>
-                                <td>{{ item.material.typical_otr }}</td>
-                                <td>{{ item.material.typical_wvtr }}</td>
-                                <td><span class="badge-recycling">{{ item.material.recyclability_grade }}</span></td>
-                                <td><span class="score-badge">{{ item.total_score }}</span></td>
-                            </tr>
-                            {% endfor %}
-                        </tbody>
-                    </table>
+                <!-- Alternative Packaging Solutions (Compact Cards) -->
+                <div class="alternatives-section">
+                    <div class="section-title-wrap">
+                        <h4 class="section-mini-title"><i class="fa-solid fa-arrows-split-up-and-left"></i> Alternative Packaging Options</h4>
+                        <span class="section-hint">Optimized for sustainability &amp; local production</span>
+                    </div>
+
+                    <div class="alt-cards-grid">
+                        <!-- Eco Alternative Card -->
+                        <div class="alt-card alt-card-eco">
+                            <div class="alt-card-header">
+                                <span class="alt-badge eco"><i class="fa-solid fa-leaf"></i> Sustainable / Bio-Based</span>
+                                <div class="alt-score eco"><span id="eco-score">{{ initial_recommendation.eco_recommendation.total_score }}</span> / 100</div>
+                            </div>
+                            <h4 class="alt-name" id="eco-name">{{ initial_recommendation.eco_recommendation.material.name }}</h4>
+                            <p class="alt-struct" id="eco-structure">{{ initial_recommendation.eco_recommendation.material.structure }}</p>
+                            <div class="alt-specs-row">
+                                <div class="alt-spec">
+                                    <span class="lbl">Shelf Life</span>
+                                    <strong id="eco-shelf-life">{{ initial_recommendation.eco_recommendation.predicted_shelf_life_days }}d</strong>
+                                </div>
+                                <div class="alt-spec">
+                                    <span class="lbl">Carbon</span>
+                                    <strong id="eco-carbon">{{ initial_recommendation.eco_recommendation.material.carbon_footprint_kg_co2_per_kg }} kg CO₂</strong>
+                                </div>
+                                <div class="alt-spec">
+                                    <span class="lbl">Recyclability</span>
+                                    <strong id="eco-recycling">{{ initial_recommendation.eco_recommendation.material.recyclability_grade.split('(')[0] }}</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Economical MSME Card -->
+                        <div class="alt-card alt-card-econ">
+                            <div class="alt-card-header">
+                                <span class="alt-badge econ"><i class="fa-solid fa-wallet"></i> Cost-Optimized / MSME</span>
+                                <div class="alt-score econ"><span id="econ-score">{{ initial_recommendation.economical_recommendation.total_score }}</span> / 100</div>
+                            </div>
+                            <h4 class="alt-name" id="econ-name">{{ initial_recommendation.economical_recommendation.material.name }}</h4>
+                            <p class="alt-struct" id="econ-structure">{{ initial_recommendation.economical_recommendation.material.structure }}</p>
+                            <div class="alt-specs-row">
+                                <div class="alt-spec">
+                                    <span class="lbl">Shelf Life</span>
+                                    <strong id="econ-shelf-life">{{ initial_recommendation.economical_recommendation.predicted_shelf_life_days }}d</strong>
+                                </div>
+                                <div class="alt-spec">
+                                    <span class="lbl">Cost Tier</span>
+                                    <strong id="econ-cost">{{ initial_recommendation.economical_recommendation.material.cost_tier }}</strong>
+                                </div>
+                                <div class="alt-spec">
+                                    <span class="lbl">Puncture</span>
+                                    <strong id="econ-puncture">{{ initial_recommendation.economical_recommendation.material.puncture_resistance.split('(')[0] }}</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Quick Actions Strip -->
+                <div class="quick-export-strip">
+                    <div class="export-label">
+                        <i class="fa-solid fa-certificate text-emerald"></i>
+                        <span>Ready to certify this packaging configuration?</span>
+                    </div>
+                    <div class="export-buttons">
+                        <a href="{{ url_for('spec_sheet', commodity=default_commodity) }}" id="btn-export-spec" target="_blank" class="btn btn-outline-sm">
+                            <i class="fa-solid fa-file-pdf"></i> Official MoFPI Spec Sheet
+                        </a>
+                        <button type="button" class="btn btn-outline-sm" id="btn-open-qr">
+                            <i class="fa-solid fa-qrcode"></i> View Smart Tag QR
+                        </button>
+                    </div>
                 </div>
             </div>
-        </main>
+        </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- TAB 2: MATERIALS (PACKAGING MATERIALS AND THEIR PROPERTIES)                -->
+    <!-- ========================================================================= -->
+    <div class="tab-content" id="tab-pane-materials" data-tab-content="materials">
+        <div class="content-header-banner">
+            <div class="header-left">
+                <h2><i class="fa-solid fa-boxes-stacked text-emerald"></i> Packaging Materials &amp; Laminates Database</h2>
+                <p>Scientific inventory of flexible polymers, high-barrier laminates, bio-based films, and breathable membranes.</p>
+            </div>
+            <div class="header-right">
+                <div class="filter-search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="materials-search-input" placeholder="Search material by name, polymer, structure..." class="search-input">
+                </div>
+            </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="category-filter-bar">
+            <button type="button" class="filter-chip active" data-category="all">All Solutions ({{ total_materials if total_materials is defined else '12' }})</button>
+            <button type="button" class="filter-chip" data-category="High-Barrier Multilayer Laminates">High-Barrier Laminates</button>
+            <button type="button" class="filter-chip" data-category="Bio-Based & Compostable Polymers">Bio &amp; Compostable</button>
+            <button type="button" class="filter-chip" data-category="Breathable & EMAP Films">Breathable (EMAP)</button>
+            <button type="button" class="filter-chip" data-category="Polyolefins">Polyolefins &amp; Monolayers</button>
+            <button type="button" class="filter-chip" data-category="Metallized & Coated Films">Metallized &amp; Coated</button>
+        </div>
+
+        <!-- Materials Grid -->
+        <div class="materials-catalog-grid" id="materials-catalog-grid">
+            {% for mat in materials %}
+            <div class="mat-item-card" data-mat-category="{{ mat.category }}" data-mat-name="{{ mat.name | lower }}">
+                <div class="mat-card-top">
+                    <span class="mat-cat-tag">{{ mat.category }}</span>
+                    <span class="recycling-tag {% if 'Compostable' in mat.recyclability_grade or 'A+' in mat.recyclability_grade %}eco-tag{% endif %}">
+                        {{ mat.recyclability_grade }}
+                    </span>
+                </div>
+
+                <div class="mat-card-main">
+                    <h3 class="mat-title">{{ mat.name }}</h3>
+                    <div class="mat-structure-line">
+                        <strong>Structure:</strong> <span>{{ mat.structure }}</span>
+                    </div>
+                </div>
+
+                <div class="mat-specs-grid">
+                    <div class="spec-cell">
+                        <span class="cell-label">Thickness</span>
+                        <span class="cell-val">{{ mat.thickness_um }} µm</span>
+                    </div>
+                    <div class="spec-cell">
+                        <span class="cell-label">OTR (ASTM D3985)</span>
+                        <span class="cell-val font-mono">{{ mat.typical_otr }} <small>cm³/m²·d</small></span>
+                    </div>
+                    <div class="spec-cell">
+                        <span class="cell-label">WVTR (ASTM F1249)</span>
+                        <span class="cell-val font-mono">{{ mat.typical_wvtr }} <small>g/m²·d</small></span>
+                    </div>
+                    <div class="spec-cell">
+                        <span class="cell-label">CO₂/O₂ Ratio (&beta;)</span>
+                        <span class="cell-val font-mono">{{ mat.permeability_co2_o2_ratio }}</span>
+                    </div>
+                    <div class="spec-cell">
+                        <span class="cell-label">Carbon Footprint</span>
+                        <span class="cell-val">{{ mat.carbon_footprint_kg_co2_per_kg }} <small>kg CO₂/kg</small></span>
+                    </div>
+                    <div class="spec-cell">
+                        <span class="cell-label">Cost Tier</span>
+                        <span class="cell-val font-medium">{{ mat.cost_tier }}</span>
+                    </div>
+                </div>
+
+                <div class="mat-card-bottom">
+                    <div class="mat-prop-row">
+                        <span><strong>Sealability:</strong> {{ mat.sealability }}</span>
+                    </div>
+                    <div class="mat-tags-wrap">
+                        <span class="tag-label">Best for:</span>
+                        {% for tag in mat.best_for %}
+                        <span class="food-tag">{{ tag }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- TAB 3: ANALYSIS (OTR, WVTR, SHELF-LIFE, MAP & SCORING DETAILS)            -->
+    <!-- ========================================================================= -->
+    <div class="tab-content" id="tab-pane-analysis" data-tab-content="analysis">
+        <div class="content-header-banner">
+            <div class="header-left">
+                <h2><i class="fa-solid fa-chart-pie text-emerald"></i> Barrier Analysis, MAP Engine &amp; Multi-Criteria Scoring</h2>
+                <p>Engineering breakdown of barrier physics, gas kinetics, and multi-parameter material ranking.</p>
+            </div>
+            <div class="header-right">
+                <span class="badge-status-pill"><i class="fa-solid fa-flask"></i> Thermodynamic Calculations</span>
+            </div>
+        </div>
+
+        <div class="analysis-grid">
+            <!-- 1. Barrier Physics Comparison Card -->
+            <div class="analysis-card">
+                <div class="analysis-card-head">
+                    <div class="head-left">
+                        <i class="fa-solid fa-gauge-high text-emerald"></i>
+                        <h3>Barrier Thresholds vs Selected Solution</h3>
+                    </div>
+                    <span class="badge-pill active" id="analysis-film-type">
+                        {% if initial_recommendation.barrier_requirements.is_fresh_produce %}Breathable (EMAP){% else %}High Barrier{% endif %}
+                    </span>
+                </div>
+
+                <div class="analysis-card-body">
+                    <div class="barrier-compare-grid">
+                        <!-- OTR Gauge Box -->
+                        <div class="barrier-box">
+                            <div class="barrier-title-row">
+                                <span class="barrier-lbl"><i class="fa-solid fa-wind text-blue"></i> Oxygen Transmission (OTR)</span>
+                                <span class="barrier-std">ASTM D3985</span>
+                            </div>
+                            <div class="barrier-values-row">
+                                <div class="val-box">
+                                    <span class="sub-lbl">Max Permissible</span>
+                                    <strong class="font-mono" id="analysis-max-otr">{{ initial_recommendation.barrier_requirements.max_allowable_otr }}</strong>
+                                    <small>cm³/m²·d·atm</small>
+                                </div>
+                                <div class="val-divider"><i class="fa-solid fa-arrow-right"></i></div>
+                                <div class="val-box highlight">
+                                    <span class="sub-lbl">Provided by Film</span>
+                                    <strong class="font-mono text-emerald" id="analysis-mat-otr">{{ initial_recommendation.primary_recommendation.material.typical_otr }}</strong>
+                                    <small>cm³/m²·d</small>
+                                </div>
+                            </div>
+                            <div class="compliance-pill-box">
+                                <span class="compliance-badge compliant"><i class="fa-solid fa-circle-check"></i> Within Safety Threshold</span>
+                            </div>
+                        </div>
+
+                        <!-- WVTR Gauge Box -->
+                        <div class="barrier-box">
+                            <div class="barrier-title-row">
+                                <span class="barrier-lbl"><i class="fa-solid fa-droplet text-blue"></i> Water Vapor Transmission (WVTR)</span>
+                                <span class="barrier-std">ASTM F1249</span>
+                            </div>
+                            <div class="barrier-values-row">
+                                <div class="val-box">
+                                    <span class="sub-lbl">Max Permissible</span>
+                                    <strong class="font-mono" id="analysis-max-wvtr">{{ initial_recommendation.barrier_requirements.max_allowable_wvtr }}</strong>
+                                    <small>g/m²·day</small>
+                                </div>
+                                <div class="val-divider"><i class="fa-solid fa-arrow-right"></i></div>
+                                <div class="val-box highlight">
+                                    <span class="sub-lbl">Provided by Film</span>
+                                    <strong class="font-mono text-emerald" id="analysis-mat-wvtr">{{ initial_recommendation.primary_recommendation.material.typical_wvtr }}</strong>
+                                    <small>g/m²·day</small>
+                                </div>
+                            </div>
+                            <div class="compliance-pill-box">
+                                <span class="compliance-badge compliant"><i class="fa-solid fa-circle-check"></i> Within Safety Threshold</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. MAP (Modified Atmosphere Packaging) Engine Card -->
+            <div class="analysis-card">
+                <div class="analysis-card-head">
+                    <div class="head-left">
+                        <i class="fa-solid fa-flask text-emerald"></i>
+                        <h3>Modified Atmosphere Packaging (MAP) Engine</h3>
+                    </div>
+                    <span id="map-status-pill" class="badge-pill {% if initial_recommendation.map_specifications.is_applicable %}active{% else %}inactive{% endif %}">
+                        {% if initial_recommendation.map_specifications.is_applicable %}MAP Recommended{% else %}Standard Atmospheric Pack{% endif %}
+                    </span>
+                </div>
+
+                <div class="analysis-card-body">
+                    <!-- Gas Bars -->
+                    <div class="gas-composition-wrap">
+                        <div class="gas-bar-row">
+                            <div class="gas-legend">
+                                <span class="gas-color-dot dot-blue"></span>
+                                <span class="gas-name">Oxygen (O₂)</span>
+                                <strong class="gas-pct font-mono" id="map-o2">{{ initial_recommendation.map_specifications.o2_pct }}%</strong>
+                            </div>
+                            <div class="meter-track">
+                                <div id="bar-o2" class="meter-bar bg-blue" style="width: {{ initial_recommendation.map_specifications.o2_pct }}%;"></div>
+                            </div>
+                        </div>
+
+                        <div class="gas-bar-row">
+                            <div class="gas-legend">
+                                <span class="gas-color-dot dot-purple"></span>
+                                <span class="gas-name">Carbon Dioxide (CO₂)</span>
+                                <strong class="gas-pct font-mono" id="map-co2">{{ initial_recommendation.map_specifications.co2_pct }}%</strong>
+                            </div>
+                            <div class="meter-track">
+                                <div id="bar-co2" class="meter-bar bg-purple" style="width: {{ initial_recommendation.map_specifications.co2_pct }}%;"></div>
+                            </div>
+                        </div>
+
+                        <div class="gas-bar-row">
+                            <div class="gas-legend">
+                                <span class="gas-color-dot dot-green"></span>
+                                <span class="gas-name">Nitrogen (N₂ / Balance)</span>
+                                <strong class="gas-pct font-mono" id="map-n2">{{ initial_recommendation.map_specifications.n2_pct }}%</strong>
+                            </div>
+                            <div class="meter-track">
+                                <div id="bar-n2" class="meter-bar bg-emerald" style="width: {{ initial_recommendation.map_specifications.n2_pct }}%;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="map-details-grid">
+                        <div class="map-detail-item">
+                            <span class="detail-label">Preservation Mechanism</span>
+                            <span class="detail-value" id="map-mech">{{ initial_recommendation.map_specifications.mechanism }}</span>
+                        </div>
+                        <div class="map-detail-item">
+                            <span class="detail-label">Recommended Headspace</span>
+                            <span class="detail-value" id="map-headspace">{{ initial_recommendation.map_specifications.headspace_ratio }}</span>
+                        </div>
+                        <div class="map-detail-item full-width">
+                            <span class="detail-label">Special Packaging Instruction</span>
+                            <span class="detail-value text-muted" id="map-spec-note"><i class="fa-solid fa-circle-info text-emerald"></i> {{ initial_recommendation.map_specifications.special_requirement }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Multi-Criteria Scoring Breakdown Card -->
+            <div class="analysis-card">
+                <div class="analysis-card-head">
+                    <div class="head-left">
+                        <i class="fa-solid fa-chart-simple text-emerald"></i>
+                        <h3>Multi-Criteria Weighted Evaluation Breakdown</h3>
+                    </div>
+                    <span class="badge-pill active">Total: <strong id="analysis-total-score">{{ initial_recommendation.primary_recommendation.total_score }}</strong> / 100</span>
+                </div>
+
+                <div class="analysis-card-body">
+                    <div class="scoring-weights-grid">
+                        <!-- Pillar 1: Barrier Fit -->
+                        <div class="score-weight-box">
+                            <div class="weight-head">
+                                <span>Barrier Compliance</span>
+                                <strong id="score-barrier-val">{{ initial_recommendation.primary_recommendation.barrier_score }} <small>/ 45</small></strong>
+                            </div>
+                            <div class="meter-track">
+                                <div class="meter-bar bg-emerald" style="width: {{ (initial_recommendation.primary_recommendation.barrier_score / 45 * 100) | round }}%;"></div>
+                            </div>
+                            <span class="weight-desc">OTR and WVTR compliance against commodity limits</span>
+                        </div>
+
+                        <!-- Pillar 2: Mechanical -->
+                        <div class="score-weight-box">
+                            <div class="weight-head">
+                                <span>Mechanical Strength</span>
+                                <strong id="score-mech-val">{{ initial_recommendation.primary_recommendation.mechanical_score }} <small>/ 20</small></strong>
+                            </div>
+                            <div class="meter-track">
+                                <div class="meter-bar bg-emerald" style="width: {{ (initial_recommendation.primary_recommendation.mechanical_score / 20 * 100) | round }}%;"></div>
+                            </div>
+                            <span class="weight-desc">Puncture, tensile resistance, and transit vibration tolerance</span>
+                        </div>
+
+                        <!-- Pillar 3: Sealability -->
+                        <div class="score-weight-box">
+                            <div class="weight-head">
+                                <span>Seal Integrity</span>
+                                <strong id="score-seal-val">{{ initial_recommendation.primary_recommendation.seal_score }} <small>/ 15</small></strong>
+                            </div>
+                            <div class="meter-track">
+                                <div class="meter-bar bg-emerald" style="width: {{ (initial_recommendation.primary_recommendation.seal_score / 15 * 100) | round }}%;"></div>
+                            </div>
+                            <span class="weight-desc">Hermetic sealing reliability and heat-seal window</span>
+                        </div>
+
+                        <!-- Pillar 4: Sustainability -->
+                        <div class="score-weight-box">
+                            <div class="weight-head">
+                                <span>Sustainability &amp; Eco</span>
+                                <strong id="score-eco-val">{{ initial_recommendation.primary_recommendation.sustainability_score }} <small>/ 20</small></strong>
+                            </div>
+                            <div class="meter-track">
+                                <div class="meter-bar bg-emerald" style="width: {{ (initial_recommendation.primary_recommendation.sustainability_score / 20 * 100) | round }}%;"></div>
+                            </div>
+                            <span class="weight-desc">Recyclability classification, compostability, and carbon footprint</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Ranked Evaluated Materials Table -->
+            <div class="analysis-card full-width">
+                <div class="analysis-card-head">
+                    <div class="head-left">
+                        <i class="fa-solid fa-ranking-star text-emerald"></i>
+                        <h3>Ranked Candidate Materials for Current Formulation</h3>
+                    </div>
+                </div>
+
+                <div class="analysis-card-body p-0">
+                    <div class="table-responsive">
+                        <table class="saas-table">
+                            <thead>
+                                <tr>
+                                    <th>Rank &amp; Solution</th>
+                                    <th>Thickness</th>
+                                    <th>OTR (cm³/m²·d)</th>
+                                    <th>WVTR (g/m²·d)</th>
+                                    <th>Recyclability</th>
+                                    <th>Achievable Shelf Life</th>
+                                    <th>Match Score</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ranked-tbody">
+                                {% for item in initial_recommendation.all_ranked_solutions %}
+                                <tr>
+                                    <td>
+                                        <div class="table-mat-name">
+                                            <span class="rank-num">#{{ loop.index }}</span>
+                                            <div>
+                                                <strong>{{ item.material.name }}</strong>
+                                                <div class="text-muted small-text">{{ item.material.type }}</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="font-mono">{{ item.material.thickness_um }} µm</td>
+                                    <td class="font-mono">{{ item.material.typical_otr }}</td>
+                                    <td class="font-mono">{{ item.material.typical_wvtr }}</td>
+                                    <td><span class="badge-recycling">{{ item.material.recyclability_grade }}</span></td>
+                                    <td class="font-mono font-bold text-emerald">{{ item.predicted_shelf_life_days }} days</td>
+                                    <td>
+                                        <div class="table-score-pill">
+                                            <span class="score-val">{{ item.total_score }}</span>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- TAB 4: DATA & SOURCES (DATASETS, STANDARDS, FORMULAS & VALIDATION)        -->
+    <!-- ========================================================================= -->
+    <div class="tab-content" id="tab-pane-sources" data-tab-content="sources">
+        <div class="content-header-banner">
+            <div class="header-left">
+                <h2><i class="fa-solid fa-database text-emerald"></i> Datasets, Standards &amp; Validation Engine</h2>
+                <p>Scientific audit trails, TRANSMAT open literature extraction, ASTM standards, and barrier kinetic equations.</p>
+            </div>
+            <div class="header-right">
+                <span class="badge-status-pill"><i class="fa-solid fa-check-double"></i> GroupKFold Validated</span>
+            </div>
+        </div>
+
+        <!-- Metric KPI Cards -->
+        <div class="sources-kpi-row">
+            <div class="source-stat-card">
+                <div class="stat-icon"><i class="fa-solid fa-book-open text-emerald"></i></div>
+                <div class="stat-info">
+                    <span class="stat-num">296</span>
+                    <span class="stat-label">Raw Literature Records</span>
+                    <span class="stat-sub">TRANSMAT Database</span>
+                </div>
+            </div>
+
+            <div class="source-stat-card">
+                <div class="stat-icon"><i class="fa-solid fa-vials text-emerald"></i></div>
+                <div class="stat-info">
+                    <span class="stat-num">171</span>
+                    <span class="stat-label">Distinct Formulations</span>
+                    <span class="stat-sub">Standardized Conditions</span>
+                </div>
+            </div>
+
+            <div class="source-stat-card">
+                <div class="stat-icon"><i class="fa-solid fa-code-compare text-emerald"></i></div>
+                <div class="stat-info">
+                    <span class="stat-num">49</span>
+                    <span class="stat-label">Strict Paired Records</span>
+                    <span class="stat-sub">Direct OTR-WVTR Pairs</span>
+                </div>
+            </div>
+
+            <div class="source-stat-card">
+                <div class="stat-icon"><i class="fa-solid fa-shield-halved text-emerald"></i></div>
+                <div class="stat-info">
+                    <span class="stat-num">ASTM</span>
+                    <span class="stat-label">Calibrated Standards</span>
+                    <span class="stat-sub">23°C / 50% Native Split</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="sources-grid">
+            <!-- Standards Grid -->
+            <div class="analysis-card">
+                <div class="analysis-card-head">
+                    <div class="head-left">
+                        <i class="fa-solid fa-stamp text-emerald"></i>
+                        <h3>Regulatory Standards &amp; Test Methods Enforced</h3>
+                    </div>
+                </div>
+                <div class="analysis-card-body">
+                    <div class="standards-list">
+                        <div class="standard-item">
+                            <div class="std-badge">ASTM D3985</div>
+                            <div class="std-content">
+                                <strong>Oxygen Gas Transmission Rate (OTR)</strong>
+                                <p>Coulometric sensor measurement at standard ambient temperature (23°C, 0% RH). Evaluates polymer barrier to oxidative lipid rancidity.</p>
+                            </div>
+                        </div>
+
+                        <div class="standard-item">
+                            <div class="std-badge">ASTM F1249</div>
+                            <div class="std-content">
+                                <strong>Water Vapor Transmission Rate (WVTR)</strong>
+                                <p>Modulated infrared sensor at tropical conditions (38°C, 90% RH). Quantifies moisture vapor permeation for crispness preservation.</p>
+                            </div>
+                        </div>
+
+                        <div class="standard-item">
+                            <div class="std-badge">FSSAI 2018</div>
+                            <div class="std-content">
+                                <strong>Food Safety and Standards (Packaging) Regulations</strong>
+                                <p>Mandates overall migration limits (< 60 mg/kg), toxic heavy metal limits, and virgin polymer food-grade certification.</p>
+                            </div>
+                        </div>
+
+                        <div class="standard-item">
+                            <div class="std-badge">ISO 14040</div>
+                            <div class="std-content">
+                                <strong>Environmental Management &bull; Life Cycle Assessment</strong>
+                                <p>Standard methodology for calculating carbon footprint (kg CO₂ eq/kg material) across polymer extraction, conversion, and disposal.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mathematical Formulations Card -->
+            <div class="analysis-card">
+                <div class="analysis-card-head">
+                    <div class="head-left">
+                        <i class="fa-solid fa-square-root-variable text-emerald"></i>
+                        <h3>Barrier Modeling &amp; Shelf-Life Kinetics Equations</h3>
+                    </div>
+                </div>
+                <div class="analysis-card-body">
+                    <div class="equations-list">
+                        <div class="equation-item">
+                            <div class="eq-title">1. Fickian Diffusion &amp; Barrier Permeability</div>
+                            <div class="eq-box font-mono">P = D &times; S = (q &times; L) / (A &times; &Delta;p &times; t)</div>
+                            <p class="eq-desc">Where P is the permeability coefficient, D is diffusivity, S is solubility coefficient, and L is film thickness in micrometers.</p>
+                        </div>
+
+                        <div class="equation-item">
+                            <div class="eq-title">2. Arrhenius Temperature Dependence</div>
+                            <div class="eq-box font-mono">P(T) = P&#8320; &times; exp(-E&#7522; / R &times; T)</div>
+                            <p class="eq-desc">Scales transmission rates from native testing temperatures (23°C) to cold storage (4°C) or hot warehouse environments (35°C).</p>
+                        </div>
+
+                        <div class="equation-item">
+                            <div class="eq-title">3. Moisture Sorption Shelf-Life Limiting Life</div>
+                            <div class="eq-box font-mono">t_shelf = [ W_s &times; (m_c - m_i) ] / [ A &times; WVTR &times; &Delta;p ]</div>
+                            <p class="eq-desc">Predicts time in days until crisp food reaches critical crispness loss moisture limit (m_c) from initial moisture (m_i).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Clean Data Audit Table -->
+            <div class="analysis-card full-width">
+                <div class="analysis-card-head">
+                    <div class="head-left">
+                        <i class="fa-solid fa-clipboard-check text-emerald"></i>
+                        <h3>Clean Data Quality Audit Report</h3>
+                    </div>
+                    <span class="badge-pill active">Validated Literature</span>
+                </div>
+                <div class="analysis-card-body p-0">
+                    <div class="table-responsive">
+                        <table class="saas-table">
+                            <thead>
+                                <tr>
+                                    <th>Audit Finding</th>
+                                    <th>Verified Metric</th>
+                                    <th>Methodological Resolution</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% if report %}
+                                    {% for row in report %}
+                                    <tr>
+                                        <td><strong>{{ row['Audit Finding'] }}</strong></td>
+                                        <td><span class="score-badge">{{ row['Verified Metric'] }}</span></td>
+                                        <td class="text-muted">{{ row['Methodological Resolution'] }}</td>
+                                    </tr>
+                                    {% endfor %}
+                                {% else %}
+                                    <tr>
+                                        <td><strong>Raw Literature Extraction</strong></td>
+                                        <td><span class="score-badge">296 rows</span></td>
+                                        <td class="text-muted">Extracted from TRANSMAT open repository (Trinh et al. 2023).</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>GroupKFold Splitting</strong></td>
+                                        <td><span class="score-badge">Document DOI</span></td>
+                                        <td class="text-muted">Prevents data leakage across identical research papers.</td>
+                                    </tr>
+                                {% endif %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- TAB 5: SYSTEM INFO & SETTINGS                                             -->
+    <!-- ========================================================================= -->
+    <div class="tab-content" id="tab-pane-settings" data-tab-content="settings">
+        <div class="content-header-banner">
+            <div class="header-left">
+                <h2><i class="fa-solid fa-sliders text-emerald"></i> System Information &amp; Architecture</h2>
+                <p>MoFPI Smart India Hackathon Problem Statement 26236 Configuration &amp; Runtime Metrics.</p>
+            </div>
+        </div>
+
+        <div class="settings-grid">
+            <div class="analysis-card">
+                <div class="analysis-card-head">
+                    <div class="head-left">
+                        <i class="fa-solid fa-server text-emerald"></i>
+                        <h3>System Environment &amp; Engine Stack</h3>
+                    </div>
+                </div>
+                <div class="analysis-card-body">
+                    <div class="info-rows">
+                        <div class="info-row">
+                            <span class="info-label">Solution Architecture</span>
+                            <span class="info-value">SafeStoreAI Barrier Decision Engine v1.0</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Problem Statement</span>
+                            <span class="info-value">MoFPI SIH ID: 26236</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Target Beneficiaries</span>
+                            <span class="info-value">Indian Farmers, FPOs, Food MSMEs &amp; Packaging Startups</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Inference Mode</span>
+                            <span class="info-value text-emerald font-bold">Realtime In-Memory Kinetic Modeling</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Supported Commodities</span>
+                            <span class="info-value">{{ commodities | length }}+ Pre-calibrated Profiles</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="analysis-card">
+                <div class="analysis-card-head">
+                    <div class="head-left">
+                        <i class="fa-solid fa-leaf text-emerald"></i>
+                        <h3>Sustainability &amp; Circularity Goals</h3>
+                    </div>
+                </div>
+                <div class="analysis-card-body">
+                    <p class="settings-text">
+                        SafeStoreAI incorporates life-cycle assessment (LCA) scores directly into its ranking algorithm,
+                        promoting mono-material recyclable polyolefins and certified compostable bio-polymers (PLA, PBS, Chitosan)
+                        to help food businesses comply with EPR (Extended Producer Responsibility) norms and reduce plastic waste.
+                    </p>
+                    <div class="mt-4">
+                        <a href="{{ url_for('spec_sheet', commodity=default_commodity) }}" target="_blank" class="btn btn-primary btn-sm">
+                            <i class="fa-solid fa-file-pdf"></i> Generate MoFPI Packaging Certificate
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 </div>
 {% endblock %}
