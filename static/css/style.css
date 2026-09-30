@@ -333,87 +333,39 @@ button, input, select, textarea {
     background-color: var(--bg-page);
 }
 
-/* TOPBAR */
-.app-topbar {
-    height: 56px;
+/* MOBILE HEADER (Hidden on desktop) */
+.mobile-header {
+    display: none;
+    height: 52px;
     background: #ffffff;
     border-bottom: 1px solid var(--border-subtle);
-    display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 24px;
+    padding: 0 16px;
     position: sticky;
     top: 0;
     z-index: 30;
 }
 
-.topbar-left {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-}
-
 .mobile-menu-toggle {
-    display: none;
     background: transparent;
     border: none;
-    font-size: 1.1rem;
-    color: var(--text-muted);
+    font-size: 1.2rem;
+    color: var(--text-body);
     cursor: pointer;
     padding: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-.topbar-title-wrap {
+.mobile-brand {
     display: flex;
     align-items: center;
     gap: 8px;
-    font-size: 0.92rem;
-}
-
-.app-logo-inline {
-    display: flex;
-    align-items: center;
-    gap: 6px;
+    font-size: 1rem;
+    font-weight: 800;
     color: var(--text-main);
-}
-
-.topbar-divider {
-    color: var(--border-medium);
-}
-
-.topbar-subtitle {
-    color: var(--text-muted);
-    font-size: 0.85rem;
-}
-
-.topbar-right {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-}
-
-.tagline-pills {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    background: var(--bg-subtle);
-    padding: 4px 12px;
-    border-radius: var(--radius-full);
-    border: 1px solid var(--border-subtle);
-}
-
-.tag-pill {
-    font-size: 0.78rem;
-    font-weight: 600;
-    color: var(--text-body);
-    display: flex;
-    align-items: center;
-    gap: 5px;
-}
-
-.tag-pill-dot {
-    color: var(--border-medium);
-    font-size: 0.75rem;
 }
 
 /* BUTTONS */
@@ -515,93 +467,6 @@ button, input, select, textarea {
     justify-content: space-between;
     font-size: 0.8rem;
     color: var(--text-muted);
-}
-
-/* -------------------------------------------------------------------------- */
-/* TAB SWITCHER                                                               */
-/* -------------------------------------------------------------------------- */
-.tab-nav-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 20px;
-    border-bottom: 1px solid var(--border-subtle);
-    padding-bottom: 12px;
-}
-
-.tab-pills {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    background: #ffffff;
-    padding: 4px;
-    border-radius: var(--radius-lg);
-    border: 1px solid var(--border-subtle);
-    box-shadow: var(--shadow-xs);
-}
-
-.tab-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 16px;
-    font-size: 0.88rem;
-    font-weight: 600;
-    color: var(--text-muted);
-    background: transparent;
-    border: none;
-    border-radius: var(--radius-md);
-    cursor: pointer;
-    transition: all 0.15s ease;
-}
-
-.tab-pill:hover {
-    color: var(--text-main);
-    background: var(--bg-subtle);
-}
-
-.tab-pill.active {
-    background: var(--primary-50);
-    color: var(--primary-700);
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
-}
-
-.tab-pill.active i {
-    color: var(--primary-600);
-}
-
-.tab-badge {
-    background: var(--bg-subtle);
-    color: var(--text-muted);
-    padding: 2px 7px;
-    border-radius: var(--radius-full);
-    font-size: 0.72rem;
-    font-weight: 700;
-}
-
-.tab-pill.active .tab-badge {
-    background: var(--primary-100);
-    color: var(--primary-800);
-}
-
-.live-tag {
-    font-size: 0.78rem;
-    font-weight: 600;
-    color: var(--primary-700);
-    background: var(--primary-50);
-    border: 1px solid rgba(16, 185, 129, 0.2);
-    padding: 4px 10px;
-    border-radius: var(--radius-full);
-    display: flex;
-    align-items: center;
-    gap: 6px;
-}
-
-.pulse-emerald {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--primary-500);
 }
 
 /* TAB CONTENT PANE */
@@ -2219,24 +2084,17 @@ button, input, select, textarea {
     .app-main-wrapper {
         margin-left: 0;
     }
-    .mobile-menu-toggle {
-        display: block;
+    .mobile-header {
+        display: flex;
     }
     .analysis-grid, .sources-grid, .settings-grid {
         grid-template-columns: 1fr;
-    }
-    .tagline-pills {
-        display: none;
     }
 }
 
 @media (max-width: 640px) {
     .app-content-body {
         padding: 14px;
-    }
-    .tab-pills {
-        overflow-x: auto;
-        width: 100%;
     }
     .feature-badges-grid, .alt-cards-grid, .sources-kpi-row {
         grid-template-columns: 1fr;

@@ -85,37 +85,16 @@
 
         <!-- Main Wrapper -->
         <div class="app-main-wrapper">
-            <!-- Top App Bar -->
-            <header class="app-topbar">
-                <div class="topbar-left">
-                    <button class="mobile-menu-toggle" id="sidebar-toggle" aria-label="Toggle Sidebar">
-                        <i class="fa-solid fa-bars"></i>
-                    </button>
-                    <div class="topbar-title-wrap">
-                        <span class="app-logo-inline">
-                            <i class="fa-solid fa-box-archive text-emerald"></i>
-                            <strong>SafeStoreAI</strong>
-                        </span>
-                        <span class="topbar-divider">/</span>
-                        <span class="topbar-subtitle" id="topbar-current-view">Intelligent Food Packaging Recommendation System</span>
-                    </div>
+            <!-- Mobile-only header for small screens -->
+            <div class="mobile-header">
+                <button class="mobile-menu-toggle" id="sidebar-toggle" aria-label="Toggle Navigation">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div class="mobile-brand">
+                    <i class="fa-solid fa-box-archive text-emerald"></i>
+                    <strong>SafeStore<span class="text-emerald">AI</span></strong>
                 </div>
-
-                <div class="topbar-right">
-                    <div class="tagline-pills">
-                        <span class="tag-pill"><i class="fa-solid fa-leaf text-emerald"></i> Smarter Packaging</span>
-                        <span class="tag-pill-dot">•</span>
-                        <span class="tag-pill"><i class="fa-solid fa-shield-heart text-emerald"></i> Safer Food</span>
-                        <span class="tag-pill-dot">•</span>
-                        <span class="tag-pill"><i class="fa-solid fa-recycle text-emerald"></i> Less Waste</span>
-                    </div>
-
-                    <a href="{{ url_for('spec_sheet', commodity=default_commodity if default_commodity is defined else 'Potato Chips (Fried Crisps)') }}" id="topbar-spec-btn" target="_blank" class="btn btn-outline-sm">
-                        <i class="fa-solid fa-file-arrow-down"></i>
-                        <span>MoFPI Spec Sheet</span>
-                    </a>
-                </div>
-            </header>
+            </div>
 
             <!-- Main Dynamic Content Container -->
             <main class="app-content-body">

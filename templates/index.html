@@ -4,37 +4,6 @@
 
 {% block content %}
 <div class="dashboard-container">
-    <!-- Top Horizontal Tab Navigation Switcher -->
-    <div class="tab-nav-bar">
-        <div class="tab-pills">
-            <button type="button" class="tab-pill active" data-tab-target="recommendation">
-                <i class="fa-solid fa-wand-magic-sparkles"></i>
-                <span>Recommendation</span>
-            </button>
-            <button type="button" class="tab-pill" data-tab-target="materials">
-                <i class="fa-solid fa-boxes-stacked"></i>
-                <span>Materials</span>
-                <span class="tab-badge">{{ total_materials if total_materials is defined else '12' }}</span>
-            </button>
-            <button type="button" class="tab-pill" data-tab-target="analysis">
-                <i class="fa-solid fa-chart-pie"></i>
-                <span>Analysis &amp; MAP</span>
-            </button>
-            <button type="button" class="tab-pill" data-tab-target="sources">
-                <i class="fa-solid fa-database"></i>
-                <span>Data &amp; Sources</span>
-            </button>
-            <button type="button" class="tab-pill" data-tab-target="settings">
-                <i class="fa-solid fa-sliders"></i>
-                <span>System Info</span>
-            </button>
-        </div>
-
-        <div class="tab-actions">
-            <span class="live-tag"><span class="pulse-emerald"></span> Realtime Engine</span>
-        </div>
-    </div>
-
     <!-- ========================================================================= -->
     <!-- TAB 1: RECOMMENDATION (MAIN WORKFLOW & TOP RECOMMENDATION)                 -->
     <!-- ========================================================================= -->

@@ -46,14 +46,9 @@ document.addEventListener('DOMContentLoaded', () => {
     function switchTab(tabId) {
         if (!tabId) tabId = 'recommendation';
         
-        // Remove active class from all tabs & content
-        document.querySelectorAll('.tab-pill').forEach(el => el.classList.remove('active'));
+        // Remove active class from nav items & content
         document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
         document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
-
-        // Activate matching tab pill
-        const matchingPill = document.querySelector(`.tab-pill[data-tab-target="${tabId}"]`);
-        if (matchingPill) matchingPill.classList.add('active');
 
         // Activate matching sidebar item
         const matchingNav = document.querySelector(`.nav-item[data-tab="${tabId}"]`);
@@ -65,25 +60,11 @@ document.addEventListener('DOMContentLoaded', () => {
             targetPane.classList.add('active');
         }
 
-        // Update Topbar View Subtitle
-        if (topbarCurrentView && tabTitles[tabId]) {
-            topbarCurrentView.textContent = tabTitles[tabId];
-        }
-
         // Close mobile sidebar if open
         if (appSidebar && appSidebar.classList.contains('open')) {
             appSidebar.classList.remove('open');
         }
     }
-
-    // Top tab pill click handler
-    document.querySelectorAll('.tab-pill').forEach(button => {
-        button.addEventListener('click', () => {
-            const target = button.getAttribute('data-tab-target');
-            window.location.hash = target;
-            switchTab(target);
-        });
-    });
 
     // Sidebar navigation click handler
     document.querySelectorAll('.sidebar-nav .nav-item').forEach(link => {
