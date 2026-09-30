@@ -148,9 +148,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 document.getElementById('temp-input').value = item.storage_temp_C ?? 25;
                 document.getElementById('rh-input').value = item.rh_pct ?? 60;
                 document.getElementById('shelf-life-input').value = item.target_shelf_life_days ?? 30;
-
-                // Auto submit to run recommendation engine in realtime
-                form.dispatchEvent(new Event('submit'));
             } else if (selected === 'Custom Commodity') {
                 document.getElementById('category-input').value = 'Custom Food Commodity';
             }

@@ -626,20 +626,19 @@ button, input, select, textarea {
 .badge-status-pill, .badge-count {
     font-size: 0.82rem;
     font-weight: 700;
-    color: #ffffff !important;
-    background: rgba(255, 255, 255, 0.16);
-    backdrop-filter: blur(8px);
-    border: 1px solid rgba(255, 255, 255, 0.28);
+    color: #0f172a !important;
+    background: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.95);
     padding: 8px 16px;
     border-radius: var(--radius-full);
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
 .badge-status-pill i, .badge-count i {
-    color: #6ee7b7 !important;
+    color: #059669 !important;
 }
 
 /* SEARCH BOX INSIDE GREEN BANNER */
