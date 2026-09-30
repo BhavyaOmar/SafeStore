@@ -1,5 +1,5 @@
 /**
- * SmartPack-AI: Client-Side Interactive Engine
+ * SafeStore-AI: Client-Side Interactive Engine
  * Connects UI with Flask recommendation API and dynamic QR generator
  */
 

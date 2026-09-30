@@ -1,4 +1,4 @@
-# SafeStore / SmartPack-AI
+# SafeStore / SafeStore-AI
 ### AI-Based Intelligent Food Packaging Material Recommendation System for Food Commodities
 
 **Ministry of Food Processing Industries (MoFPI) | Smart India Hackathon (SIH)**  
@@ -10,7 +10,7 @@
 ## 📌 Overview
 Different food commodities require tailored packaging materials depending on their physical, chemical, and biological properties. Improper packaging causes moisture absorption, oxidation, microbial decay, and severe post-harvest food loss.
 
-**SafeStore (SmartPack-AI)** is an intelligent decision-support platform designed for Indian food processors, farmers, startups, and researchers. It automatically analyzes food attributes (moisture, lipid content, pH, respiration kinetics) and storage conditions (ambient, chilled, frozen, humidity, transit stress) to recommend:
+**SafeStore (SafeStore-AI)** is an intelligent decision-support platform designed for Indian food processors, farmers, startups, and researchers. It automatically analyzes food attributes (moisture, lipid content, pH, respiration kinetics) and storage conditions (ambient, chilled, frozen, humidity, transit stress) to recommend:
 1. **Optimal Commercial Packaging & Multi-Layer Laminates** (with OTR, WVTR, thickness, sealability, and puncture specs).
 2. **Eco-Friendly / Bio-Based Alternatives** (PLA, cellulose, kraft laminates with carbon footprint metrics).
 3. **Cost-Optimized / Local Farmer Choices** (Affordable, locally accessible mono-materials).
