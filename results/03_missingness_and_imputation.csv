@@ -1,0 +1,10 @@
+item,count,of_rows,pct
+secondary_material missing (-> 'none'),87,171,50.9
+thickness_is_assumed (default 100 um),75,171,43.9
+thickness exactly 100 um,81,171,47.4
+T=23C and RH=50% exactly (likely default-imputed),29,171,17.0
+is_native_standard = False,101,171,59.1
+OTR target missing,74,171,43.3
+WVTR target missing,54,171,31.6
+OTR flagged estimated (of non-missing),53,97,54.6
+WVTR flagged estimated (of non-missing),46,117,39.3

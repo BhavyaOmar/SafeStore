@@ -1,0 +1,3 @@
+target,rule,n_rows,true_pass,model_pred_pass,baseline_pred_pass,model_bal_acc,baseline_bal_acc,model_precision,model_recall
+WVTR,WVTR <= 10 g/m2/day,71,8,0,0,0.5,0.5,,0.0
+WVTR,WVTR <= 5 g/m2/day,71,8,0,0,0.5,0.5,,0.0

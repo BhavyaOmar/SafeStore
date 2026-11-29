@@ -1,0 +1,38 @@
+{
+  "OTR_replicated_split": {
+    "n_train": 78,
+    "n_test": 19,
+    "test_docs": 5,
+    "test_estimated_share": 0.21052631578947367
+  },
+  "OTR_tuned_params": {
+    "max_depth": null,
+    "max_features": 0.7,
+    "min_samples_leaf": 6,
+    "n_estimators": 300
+  },
+  "OTR_final_params": {
+    "max_depth": null,
+    "max_features": 0.7,
+    "min_samples_leaf": 6,
+    "n_estimators": 300
+  },
+  "WVTR_replicated_split": {
+    "n_train": 93,
+    "n_test": 24,
+    "test_docs": 4,
+    "test_estimated_share": 0.75
+  },
+  "WVTR_tuned_params": {
+    "max_depth": null,
+    "max_features": 0.7,
+    "min_samples_leaf": 4,
+    "n_estimators": 300
+  },
+  "WVTR_final_params": {
+    "max_depth": null,
+    "max_features": 0.7,
+    "min_samples_leaf": 4,
+    "n_estimators": 300
+  }
+}

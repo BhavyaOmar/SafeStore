@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "target": "OTR",
+  "unit": "cm3/(m2 day)",
+  "prediction_scale": "log10",
+  "model_type": "physics_only_baseline",
+  "formula": "log10(OTR) = mean_log10_P - log10(thickness_um)",
+  "mean_log10_P": 3.414735425630813,
+  "interval_half_width_log10": {
+    "0.5": 1.2271437413952344,
+    "0.8": 1.9621581014095193,
+    "0.9": 2.4538031517647276
+  },
+  "training": {
+    "n_rows": 44,
+    "n_papers": 15
+  },
+  "validation": {
+    "physics_only_LOGO_MAE": 1.3532638221068412,
+    "mean_predictor_LOGO_MAE": 1.5362775905097192,
+    "best_ML_LOGO_MAE": 1.4084870712729587,
+    "note": "No machine-learning configuration beat the physics-only baseline under paper-held-out validation (see results/04_* and 05_nested_cv_OTR.csv). Treat as an order-of-magnitude prior, not a prediction for a specific material."
+  },
+  "status": "baseline_only"
+}

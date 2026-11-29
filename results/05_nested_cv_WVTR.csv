@@ -1,0 +1,2 @@
+target,nested_MAE,nested_RMSE,nested_R2,nested_within_1log,baseline_MAE,baseline_R2,MAE_skill,skill_CI_lo,skill_CI_hi,P_skill_gt0,most_chosen,n_distinct_choices
+WVTR,1.0202249573424982,1.477350588636416,0.2714189281766475,0.676056338028169,1.5276061394385783,-0.21642197061976898,0.3321413609155508,0.02437546670283844,0.550110997460058,0.9805,Ridge (a=3)|class_env|False,4

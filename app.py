@@ -4,8 +4,10 @@ Problem Statement ID: 26236 (Ministry of Food Processing Industries - MoFPI)
 """
 
 import json
+import os
 from datetime import datetime
 from pathlib import Path
+import pandas as pd
 from flask import Flask, render_template, request, jsonify, url_for, redirect
 
 from ml.food_commodities import COMMODITIES_DB, CATEGORIES
@@ -13,7 +15,7 @@ from ml.materials_catalog import PACKAGING_SOLUTIONS
 from ml.engine import recommend_packaging
 
 app = Flask(__name__)
-app.config["SECRET_KEY"] = "mofpi-sih-intelligent-food-packaging-2026"
+app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "dev-only-change-me")
 
 PROJECT_ROOT = Path(__file__).resolve().parent
 
@@ -136,4 +138,5 @@ def audit():
 
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000, debug=True)
+    app.run(host=os.environ.get("HOST", "127.0.0.1"), port=int(os.environ.get("PORT", "5000")),
+            debug=os.environ.get("FLASK_DEBUG", "0") == "1")

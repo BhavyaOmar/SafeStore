@@ -1,0 +1,5 @@
+,outer_folds_chosen
+Physics-only|logthick|True,10
+Lasso (a=0.1)|original|False,3
+GB (Huber loss)|logthick|False,1
+GB (Huber loss)|logthick|True,1

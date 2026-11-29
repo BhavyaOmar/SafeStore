@@ -1,12 +1,49 @@
 # SafeStore / SafeStore-AI
-### AI-Based Intelligent Food Packaging Material Recommendation System for Food Commodities
+### Food-packaging decision-support prototype + an audited ML investigation
 
-**Ministry of Food Processing Industries (MoFPI) | Smart India Hackathon (SIH)**  
-**Problem Statement ID: 26236**  
-**Theme:** Agriculture, FoodTech & Rural Development
+**MoFPI | Smart India Hackathon | Problem Statement 26236**
+
+## Status in one table (please read before citing any number)
+
+| Part | What it is | Evidence |
+|---|---|---|
+| Web app (`app.py`, `ml/engine.py`) | **Rule-based** recommender over 12 catalog structures and 21+ commodities | Heuristic, not experimentally validated. **Does not call any ML model.** |
+| WVTR estimator (`ml/predictor_v2.py`) | Ridge regression, 71 rows / 16 papers | Nested paper-held-out MAE ≈ 1.0 log10 (≈ one order of magnitude). Experimental; not wired into the app. |
+| OTR estimate | Physics-only baseline (`P/thickness`) | No ML model beat it. |
+| Legacy v1 (`ml/predictor.py`, `ml/recommender.py`) | Random Forest pickles | Never validated on unseen papers; need scikit-learn 1.6.0. |
+
+Full investigation: [`reports/INVESTIGATION_REPORT.md`](reports/INVESTIGATION_REPORT.md) · model card: [`docs/MODEL_CARD.md`](docs/MODEL_CARD.md) ·
+what is science vs heuristic vs ML: [`docs/ENGINE_PROVENANCE.md`](docs/ENGINE_PROVENANCE.md) · interview notes: [`docs/INTERVIEW_TALKING_POINTS.md`](docs/INTERVIEW_TALKING_POINTS.md).
+
+## Reproduce
+```bash
+pip install -r requirements.txt            # app
+python app.py                              # http://127.0.0.1:5000  (FLASK_DEBUG=1, SECRET_KEY, HOST, PORT via env)
+pip install -r requirements-experiments.txt
+bash run_all_experiments.sh                # experiments + 20 tests
+```
+
+```python
+from ml.predictor_v2 import predict_barrier_v2
+predict_barrier_v2("polylactic acid", "individual", "none", thickness_um=50, temperature_C=23, RH_pct=50)
+```
+
+## Project structure (new/changed items marked *)
+```
+app.py *                 Flask app (pandas import fixed, env-based secret/debug)
+ml/engine.py *           rule-based engine, now emits methodology/provenance
+ml/predictor_v2.py *     honest JSON-model estimators with intervals
+ml/features.py *         row-wise feature construction (shared by training and inference)
+ml/predictor.py, recommender.py   legacy v1, documented limits
+models/v2/ *             wvtr_ridge_v2.json, otr_baseline_v2.json
+experiments/ *           01..06 reproducible phases
+results/, reports/ *     CSVs, figures, INVESTIGATION_REPORT.md
+tests/ *                 leakage guards, predictor, app smoke tests
+docs/ *                  model card, provenance, interview notes
+```
 
 ---
-
+## Original project overview
 ## 📌 Overview
 Different food commodities require tailored packaging materials depending on their physical, chemical, and biological properties. Improper packaging causes moisture absorption, oxidation, microbial decay, and severe post-harvest food loss.
 
@@ -60,7 +97,7 @@ food-packing/
 
 ## 💻 Installation & Quickstart
 
-### 1. Clone the Repository
+### Clone the Repository (original instructions)
 ```bash
 git clone https://github.com/BhavyaOmar/SafeStore.git
 cd SafeStore
@@ -83,4 +120,4 @@ Open **`http://127.0.0.1:5000`** in your browser.
 - **ASTM D3985**: Standard Test Method for Oxygen Gas Transmission Rate Through Plastic Film.
 - **ASTM F1249**: Standard Test Method for Water Vapor Transmission Rate Through Plastic Film.
 - **FSSAI Packaging Regulations 2018**: Conformity for food contact materials and migration limits.
-- **TRANSMAT Dataset**: Validated using peer-reviewed gas permeability data.
+- **TRANSMAT Dataset**: literature-extracted permeability data (not independently validated; see report Phase 3 for unit issues).

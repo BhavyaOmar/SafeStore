@@ -1,0 +1,34 @@
+
+=== OTR: baselines
+                                 model   MAE  RMSE     R2  within_1log
+                          Dummy (mean) 1.536 1.837 -0.142        0.318
+Physics-only: mean log10 P / thickness 1.353 1.692  0.031        0.386
+--- OTR: top 12 configs by LOGO MAE
+         level  normalise           model   MAE  RMSE     R2  within_1log  skill_vs_plain_mean  skill_CI_lo  skill_CI_hi
+      logthick       True   Random Forest 1.397 1.808 -0.106        0.386                0.090       -0.219        0.342
+class_env_base       True   Random Forest 1.409 1.830 -0.133        0.364                0.083       -0.279        0.367
+      no_flags       True   Random Forest 1.414 1.819 -0.120        0.386                0.079       -0.220        0.337
+         class       True   Random Forest 1.435 1.808 -0.106        0.341                0.066       -0.296        0.331
+     class_env       True   Random Forest 1.450 1.836 -0.140        0.364                0.056       -0.355        0.342
+      no_flags       True GB (Huber loss) 1.458 1.847 -0.155        0.386                0.051       -0.305        0.289
+      logthick       True GB (Huber loss) 1.458 1.847 -0.155        0.386                0.051       -0.305        0.289
+      no_flags       True     Extra Trees 1.469 1.924 -0.252        0.432                0.044       -0.274        0.308
+      original      False   Lasso (a=0.1) 1.477 2.056 -0.430        0.523                0.038       -0.249        0.339
+      original       True   Random Forest 1.496 1.894 -0.214        0.386                0.026       -0.320        0.294
+         class       True GB (Huber loss) 1.506 1.840 -0.146        0.364                0.020       -0.541        0.315
+      logthick       True   Lasso (a=0.1) 1.525 1.955 -0.293        0.386                0.008       -0.286        0.235
+--- OTR: MAE table
+model                     Extra Trees  GB (Huber loss)  Lasso (a=0.1)  Random Forest  Ridge (a=3)
+level          normalise                                                                         
+class          False            1.673            1.653          1.671          1.639        2.178
+               True             1.624            1.506          1.543          1.435        2.157
+class_env      False            1.742            1.668          1.779          1.653        2.286
+               True             1.657            1.535          1.616          1.450        2.259
+class_env_base False            1.815            1.727          1.767          1.692        2.086
+               True             1.629            1.540          1.588          1.409        2.063
+logthick       False            1.776            1.609          1.672          1.659        1.780
+               True             1.531            1.458          1.525          1.397        1.766
+no_flags       False            1.676            1.599          1.643          1.676        2.028
+               True             1.469            1.458          1.789          1.414        2.293
+original       False            1.666            1.700          1.477          1.672        1.871
+               True             1.583            1.551          1.569          1.496        2.158

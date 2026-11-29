@@ -1,0 +1,5 @@
+file,rows,has_estimated_flags,has_thickness_assumed_flag,char_separated_text_cells,text_cells,pct_corrupted
+data/packaging_materials_db.csv,171,True,True,0,767,0.0
+clean_data/clean_master_dataset.csv,491,False,False,2297,2594,88.6
+clean_data/ml_packaging_standard_conditions.csv,320,False,False,1533,1767,86.8
+clean_data/ml_paired_formulations_strict.csv,49,True,True,0,308,0.0

@@ -1,0 +1,2 @@
+target,nested_MAE,nested_RMSE,nested_R2,nested_within_1log,baseline_MAE,baseline_R2,MAE_skill,skill_CI_lo,skill_CI_hi,P_skill_gt0,most_chosen,n_distinct_choices
+OTR,1.7259959919917607,2.180576045251882,-0.6092427198152,0.4090909090909091,1.5362775905097192,-0.14206255892251973,-0.12349226640681188,-0.4615261550952329,0.16898430662338623,0.191,Physics-only|logthick|True,4

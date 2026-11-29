@@ -1,3 +1,14 @@
+"""
+LEGACY prototype: ranks literature rows by predicted barrier values.  NOT used by app.py / engine.py.
+
+Read before presenting:
+  * The three food categories and their OTR/WVTR limits are ILLUSTRATIVE (invented for a demo), not standards.
+  * Candidates are the rows of data/packaging_materials_db.csv, i.e. the very rows the v1 models were trained on,
+    so the "predictions" are largely in-sample; this module cannot recommend a material it has not already seen.
+  * The material space (bio-films and coatings from 31 papers) differs from the engine's catalog
+    (commercial laminates such as PET/Alu/PE), so the two systems are not interchangeable.
+  * Underlying v1 models are not validated on unseen papers (reports/INVESTIGATION_REPORT.md).
+"""
 
 from pathlib import Path
 import pandas as pd
@@ -122,6 +133,7 @@ def recommend_packaging_ml(food_type, top_n=5):
                     f"the illustrative limit ({limits['max_wvtr']})."
                 ),
                 "warning": VALIDATION_WARNING,
+                "evidence": "in-sample: candidate row was part of the model's training data",
             })
 
     results_df = pd.DataFrame(results)

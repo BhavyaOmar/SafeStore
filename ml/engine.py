@@ -9,11 +9,28 @@ from typing import Dict, Any, List
 from ml.food_commodities import COMMODITIES_DB
 from ml.materials_catalog import PACKAGING_SOLUTIONS
 
-try:
-    from ml.predictor import predict_barrier_properties
-    HAS_ML_PREDICTOR = True
-except Exception:
-    HAS_ML_PREDICTOR = False
+# NOTE (audit): an earlier version imported ml.predictor here but never called it, so no ML prediction
+# ever reached the app.  The import was removed to avoid implying otherwise.  See docs/ENGINE_PROVENANCE.md.
+
+# Every output of this engine falls in one of three classes.  Interviewers (and users) should be able
+# to tell them apart:
+#   RULE      - hand-written rule / threshold / weight, not fitted to data and not experimentally validated
+#   LOOKUP    - value copied from a hand-curated table (ml/materials_catalog.py, ml/food_commodities.py)
+#   (no output of this module is an ML prediction or a first-principles physical calculation)
+PROVENANCE = {
+    "barrier_requirements": "RULE - threshold bands chosen by hand from moisture/fat/respiration/shelf-life",
+    "material_otr_wvtr_thickness": "LOOKUP - typical catalog values; source and test conditions not cited in repo",
+    "barrier_score": "RULE - ratio of allowed to catalog barrier, capped at 1, weighted 45 points",
+    "mechanical_score": "RULE - lookup on puncture-resistance label x transport label, 20 points",
+    "seal_score": "RULE - lookup on sealability label, 15 points",
+    "sustainability_score": "RULE - lookup on recyclability grade, 20 points",
+    "predicted_shelf_life_days": "RULE - target days x capped barrier ratio (or fixed base days x multiplier for produce); "
+                                 "NOT a kinetic model and NOT validated",
+    "map_specifications": "LOOKUP - gas mixes from commodity table / category defaults",
+    "ranking": "RULE - sum of the four scores above; weights are arbitrary, not tuned or validated",
+}
+DISCLAIMER = ("Decision-support heuristic. Numbers are rule-based estimates, not experimental measurements or "
+              "validated predictions. Confirm with shelf-life and barrier testing before commercial use.")
 
 
 def calculate_barrier_requirements(params: Dict[str, Any]) -> Dict[str, Any]:
@@ -90,7 +107,8 @@ def calculate_barrier_requirements(params: Dict[str, Any]) -> Dict[str, Any]:
 
 def predict_shelf_life(material: Dict[str, Any], params: Dict[str, Any], barrier_reqs: Dict[str, Any]) -> int:
     """
-    Estimates achievable shelf life (in days) using moisture and oxygen transmission kinetics.
+    HEURISTIC shelf-life estimate (days): target days scaled by the ratio of allowed to catalog barrier.
+    Despite earlier wording this is not a kinetic model (no Fick/Arrhenius/Q10 terms) and is unvalidated.
     """
     target_days = int(params.get("desired_shelf_life_days", 30))
     moisture = float(params.get("moisture_pct", 10.0))
@@ -289,6 +307,7 @@ def recommend_packaging(params: Dict[str, Any]) -> Dict[str, Any]:
         }
 
     return {
+        "methodology": {"provenance": PROVENANCE, "disclaimer": DISCLAIMER, "uses_ml_model": False},
         "commodity": commodity_name,
         "input_parameters": params,
         "barrier_requirements": barrier_reqs,

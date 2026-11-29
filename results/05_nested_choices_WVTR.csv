@@ -1,0 +1,5 @@
+,outer_folds_chosen
+Ridge (a=3)|class_env|False,12
+GB (Huber loss)|logthick|True,2
+GB (Huber loss)|class_env|True,1
+Lasso (a=0.1)|class_env|True,1

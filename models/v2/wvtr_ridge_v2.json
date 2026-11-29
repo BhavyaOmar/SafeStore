@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "target": "WVTR",
+  "unit": "g/(m2 day)",
+  "prediction_scale": "log10",
+  "feature_level": "class_env",
+  "cat_cols": [
+    "material_class",
+    "material_type",
+    "secondary_class"
+  ],
+  "categories": {
+    "material_class": [
+      "bio_polyester",
+      "paper",
+      "polysaccharide",
+      "protein",
+      "puree",
+      "synthetic"
+    ],
+    "material_type": [
+      "bilayer",
+      "blend",
+      "coated",
+      "individual",
+      "nanocomposite"
+    ],
+    "secondary_class": [
+      "biopolymer_additive",
+      "clay_silica",
+      "nano_filler",
+      "none"
+    ]
+  },
+  "num_cols": [
+    "log10_thickness",
+    "temperature_C",
+    "RH_pct",
+    "is_hydrophilic",
+    "inv_T_1000",
+    "RH_x_hydrophilic",
+    "is_synthetic"
+  ],
+  "num_impute": [
+    1.7781512503836436,
+    25.0,
+    50.0,
+    1.0,
+    3.3540164346805303,
+    0.5,
+    0.0
+  ],
+  "num_mean": [
+    1.6625514744806835,
+    25.140845070422536,
+    57.598591549295776,
+    0.5915492957746479,
+    3.3532089400197913,
+    0.3185915492957746,
+    0.08450704225352113
+  ],
+  "num_scale": [
+    0.6625883779193381,
+    4.604179897147005,
+    18.721761781772827,
+    0.491547277932821,
+    0.050295962380199455,
+    0.28393262330432,
+    0.2781467275793169
+  ],
+  "coef": [
+    0.17466059266826,
+    -0.3506153530052202,
+    0.299440565653699,
+    0.05982756036431888,
+    -0.21189108932002626,
+    0.02857772363896646,
+    -0.010320685255854837,
+    0.20013108496651996,
+    -0.20005597288891858,
+    0.029163125829611513,
+    -0.01891755265135613,
+    0.5856750212575059,
+    0.04360763366251864,
+    -0.6584457807496306,
+    0.029163125829611093,
+    -0.09644476824306054,
+    -0.3643310744275817,
+    -0.5029290593672201,
+    0.2998227094609792,
+    0.33288245864086713,
+    0.49754854368427176,
+    0.10274333941539832
+  ],
+  "intercept": 3.3657872692511908,
+  "feature_names": [
+    "cat__material_class_bio_polyester",
+    "cat__material_class_paper",
+    "cat__material_class_polysaccharide",
+    "cat__material_class_protein",
+    "cat__material_class_puree",
+    "cat__material_class_synthetic",
+    "cat__material_type_bilayer",
+    "cat__material_type_blend",
+    "cat__material_type_coated",
+    "cat__material_type_individual",
+    "cat__material_type_nanocomposite",
+    "cat__secondary_class_biopolymer_additive",
+    "cat__secondary_class_clay_silica",
+    "cat__secondary_class_nano_filler",
+    "cat__secondary_class_none",
+    "num__log10_thickness",
+    "num__temperature_C",
+    "num__RH_pct",
+    "num__is_hydrophilic",
+    "num__inv_T_1000",
+    "num__RH_x_hydrophilic",
+    "num__is_synthetic"
+  ],
+  "interval_half_width_log10": {
+    "0.5": 0.5187222565264755,
+    "0.8": 1.6006815852250365,
+    "0.9": 2.0274402117500823
+  },
+  "training": {
+    "n_rows": 71,
+    "n_papers": 16,
+    "sklearn_version": "1.9.1",
+    "target_rows": "measured only (OTR/WVTR flagged estimated are excluded)"
+  },
+  "validation": {
+    "LOGO_MAE_log10": 0.8224448617388287,
+    "LOGO_RMSE_log10": 1.1485872804818789,
+    "LOGO_R2": 0.5596086802063506,
+    "LOGO_within_1_log10": 0.7323943661971831,
+    "mean_predictor_LOGO_MAE": 1.5276061394385783,
+    "physics_only_LOGO_MAE": 1.081632540984575,
+    "note": "LOGO numbers for this configuration are selection-optimistic; the honest estimate of the select-then-fit procedure is the nested-CV MAE in results/05_nested_cv_WVTR.csv"
+  },
+  "status": "experimental",
+  "supported_material_classes": [
+    "bio_polyester",
+    "paper",
+    "polysaccharide",
+    "protein",
+    "puree",
+    "synthetic"
+  ],
+  "domain": {
+    "thickness_um": [
+      3.0,
+      600.0
+    ],
+    "temperature_C": [
+      20.0,
+      38.0
+    ],
+    "RH_pct": [
+      25.0,
+      100.0
+    ]
+  }
+}

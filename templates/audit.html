@@ -6,11 +6,11 @@
 <div class="container app-container">
     <div class="page-title-banner">
         <div>
-            <h1><i class="fa-solid fa-chart-line"></i> Data Quality Audit &amp; Machine Learning Engine</h1>
+            <h1><i class="fa-solid fa-chart-line"></i> Data Quality Audit &amp; ML Investigation</h1>
             <p>Verification of scientific datasets, TRANSMAT literature extraction, ASTM condition splits, and model validation.</p>
         </div>
         <div class="badge-count">
-            <strong>GroupKFold</strong> Validated
+            <strong>Paper-held-out</strong> CV audit
         </div>
     </div>
 
@@ -70,7 +70,7 @@
         <div class="audit-notes">
             <p><strong>TRANSMAT Open Dataset:</strong> Extracted gas and water permeability values across bio-based and synthetic polymers from peer-reviewed literature (Elsevier, Groen Kennisnet, Trinh et al. 2023).</p>
             <p><strong>ASTM Standards Enforced:</strong> ASTM D3985 for Oxygen Gas Transmission Rate using coulometric sensor; ASTM F1249 for Water Vapor Transmission Rate using modulated infrared sensor.</p>
-            <p><strong>ML Pipeline:</strong> Random Forest Regressors with GroupKFold splitting by Document DOI to prevent data leakage across identical research papers.</p>
+            <p><strong>ML status (honest summary):</strong> Experimental. The recommendation engine shown in this app is rule-based and does not call any ML model. A separate WVTR regression (Ridge, 71 rows / 16 papers) reaches ~1.0 log10 MAE under nested paper-held-out validation; no ML OTR model beat a physics-only baseline. See reports/INVESTIGATION_REPORT.md.</p>
         </div>
     </div>
 </div>

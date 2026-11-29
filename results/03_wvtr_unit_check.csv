@@ -1,0 +1,4 @@
+group,n,median,p90
+"WVTR reported directly, converted to g/m2/day",10,0.37464999811200006,65.99999999999837
+"WVTR derived from WVP, dP = 101,325 Pa (current code)",131,22469.832000000002,271373.54816112085
+"same rows, dP = 3,169 Pa (sat. vapour pressure, 25 C)",131,702.75744,8487.370087565674
