@@ -3,6 +3,8 @@
 
 **MoFPI | Smart India Hackathon | Problem Statement 26236**
 
+### [Live Demo](https://safestore-dd2d.onrender.com/)
+
 ## Status in one table (please read before citing any number)
 
 | Part | What it is | Evidence |
