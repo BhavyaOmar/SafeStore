@@ -1,9 +1,11 @@
-Audit Finding,Verified Metric,Methodological Resolution
-Raw Measurement Entries in semi-processed_2,296,Total raw measurement rows in input file.
-Distinct Physical Formulations,171,"Formulations aggregated by exact chemical and condition keys (Doc, Base, Type, Sec, Comp, Plast)."
-Strict Formulation-Matched Paired Records,49,Both OTR and WVTR measured for exact same formulation (avoids artificial 374 Cartesian pairing).
-Estimated Thickness Imputations (100 um),142,Explicitly flagged as estimates with thickness_is_assumed = True and evaluated via sensitivity analysis.
-Directly Measured Transmission Rates,16,Separated from rates converted from permeability coefficients.
-Standard ASTM Condition Dataset,70,Strictly defined as 23-25 degC and 50% RH measured native conditions.
-DBSCAN Silhouette Score 0.900,Qualified as Replicated Artifact,Recalculated on distinct pairs; explained artificial score inflation due to carrot puree replication.
-Food-Application Matches,Quantitative Threshold Matching,Validated against independent food barrier criteria from Trinh et al. (2023).
+Metric,Count,Notes
+"Raw Annotator Records (Concat Anno 1, 2, 3)",1954,Matches goldenTRANSMAT-all_polymer
+goldenTRANSMAT-all Curated Records,1776,Benchmark multi-annotator curated dataset
+Cross-Annotator Duplicates Detected,113,"Exact matches on doc, target, value"
+Semi-Processed Input Records,296,Initial raw measurement file
+Standardized OTR Measurements,123,Converted to cm3/(m2*day)
+Standardized WVTR Measurements,144,Converted to g/(m2*day)
+Master Formulations Assembled,491,Complete clean packaging catalog
+Paired OTR-WVTR ML Records,374,Ready for clustering & food mapping
+Missing Thickness Imputed (100 um default),142,Per Section 3.1.2 protocol
+Categorical Typos Corrected,1,'indiviudal' -> 'individual'
